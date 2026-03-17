@@ -1,0 +1,182 @@
+"use client";
+
+const links = {
+  company: [
+    { label: "Work", href: "#work" },
+    { label: "Services", href: "#services" },
+    { label: "Process", href: "#process" },
+    { label: "About", href: "#about" },
+  ],
+  social: [
+    { label: "Instagram", href: "#" },
+    { label: "Vimeo", href: "#" },
+    { label: "YouTube", href: "#" },
+    { label: "LinkedIn", href: "#" },
+  ],
+};
+
+export default function Footer() {
+  return (
+    <footer
+      style={{
+        background: "#040404",
+        borderTop: "1px solid rgba(255,255,255,0.06)",
+        padding: "80px 40px 40px",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: "60px",
+          marginBottom: "80px",
+        }}
+      >
+        {/* Brand block */}
+        <div>
+          <div style={{ marginBottom: "20px" }}>
+            <p
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "24px",
+                letterSpacing: "0.12em",
+                color: "#f0f0f0",
+                lineHeight: 1,
+              }}
+            >
+              RELIXCORE
+            </p>
+            <p
+              style={{
+                fontSize: "10px",
+                letterSpacing: "0.3em",
+                color: "#444",
+                marginTop: "2px",
+                fontWeight: 400,
+              }}
+            >
+              VIDEO STUDIO
+            </p>
+          </div>
+          <p style={{ color: "#444", fontSize: "13px", lineHeight: 1.7, maxWidth: "260px" }}>
+            Premium post-production for brands, creators, and cinematographers
+            who demand more from their footage.
+          </p>
+        </div>
+
+        {/* Company links */}
+        <div>
+          <p
+            style={{
+              color: "#333",
+              fontSize: "11px",
+              fontWeight: 700,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              marginBottom: "20px",
+            }}
+          >
+            Company
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            {links.company.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                style={{
+                  color: "#555",
+                  textDecoration: "none",
+                  fontSize: "14px",
+                  transition: "color 0.2s ease",
+                }}
+                onMouseEnter={(e) => (e.target.style.color = "#f0f0f0")}
+                onMouseLeave={(e) => (e.target.style.color = "#555")}
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Social links */}
+        <div>
+          <p
+            style={{
+              color: "#333",
+              fontSize: "11px",
+              fontWeight: 700,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              marginBottom: "20px",
+            }}
+          >
+            Follow
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            {links.social.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                style={{
+                  color: "#555",
+                  textDecoration: "none",
+                  fontSize: "14px",
+                  transition: "color 0.2s ease",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#f0f0f0")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}
+              >
+                {l.label}
+                <span style={{ fontSize: "10px", opacity: 0.4 }}>↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          borderTop: "1px solid rgba(255,255,255,0.04)",
+          paddingTop: "32px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "16px",
+        }}
+      >
+        <p style={{ color: "#333", fontSize: "12px" }}>
+          © {new Date().getFullYear()} RelixCore Studio. All rights reserved.
+        </p>
+        <div style={{ display: "flex", gap: "24px" }}>
+          <a href="#" style={{ color: "#333", fontSize: "12px", textDecoration: "none", transition: "color 0.2s ease" }}
+            onMouseEnter={(e) => (e.target.style.color = "#666")}
+            onMouseLeave={(e) => (e.target.style.color = "#333")}
+          >
+            Privacy Policy
+          </a>
+          <a href="#" style={{ color: "#333", fontSize: "12px", textDecoration: "none", transition: "color 0.2s ease" }}
+            onMouseEnter={(e) => (e.target.style.color = "#666")}
+            onMouseLeave={(e) => (e.target.style.color = "#333")}
+          >
+            Terms of Service
+          </a>
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          footer > div:first-child { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </footer>
+  );
+}
