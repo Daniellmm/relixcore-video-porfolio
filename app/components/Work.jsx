@@ -8,62 +8,7 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const projects = [
-  {
-    id: 1,
-    title: "Alpine Drift",
-    category: "Automotive",
-    client: "DriveFilms",
-    color: "#1a0a00",
-    accent: "#ff0000",
-    span: "tall",
-  },
-  {
-    id: 2,
-    title: "Neon Pulse",
-    category: "Music Video",
-    client: "Orbit Records",
-    color: "#000a1a",
-    accent: "#4d79ff",
-    span: "normal",
-  },
-  {
-    id: 3,
-    title: "Savannah Gold",
-    category: "Documentary",
-    client: "WildLens Co.",
-    color: "#0a0a00",
-    accent: "#c9a84c",
-    span: "normal",
-  },
-  {
-    id: 4,
-    title: "Concrete Dreams",
-    category: "Brand Film",
-    client: "Urban Collective",
-    color: "#0a000a",
-    accent: "#cc44ff",
-    span: "wide",
-  },
-  {
-    id: 5,
-    title: "Pacific Blue",
-    category: "Travel",
-    client: "Horizon Media",
-    color: "#000a0a",
-    accent: "#33ccff",
-    span: "normal",
-  },
-  {
-    id: 6,
-    title: "Ember & Ash",
-    category: "Short Film",
-    client: "Cinect Studio",
-    color: "#0f0500",
-    accent: "#ff8833",
-    span: "normal",
-  },
-];
+import { projects } from "../../lib/data";
 
 function WorkCard({ project, index, refCallback }) {
   const isTall = project.span === "tall";
@@ -237,7 +182,7 @@ export default function Work() {
           <span style={{ color: "#222" }}>PROJECTS</span>
         </h2>
         <a
-          href="#contact"
+          href="/portfolio"
           style={{
             color: "#888",
             fontSize: "13px",
