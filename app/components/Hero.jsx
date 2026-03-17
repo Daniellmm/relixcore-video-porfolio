@@ -55,6 +55,7 @@ export default function Hero() {
         flexDirection: "column",
         justifyContent: "flex-end",
         paddingBottom: "60px",
+        paddingTop: "120px",
         position: "relative",
         overflow: "hidden",
       }}
@@ -87,58 +88,23 @@ export default function Hero() {
           zIndex: 2,
         }}
       >
-        <div
-          style={{
-            background: "linear-gradient(135deg, #1a1a1a 0%, #111 100%)",
-            height: "120px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            position: "relative",
-          }}
-        >
-          {/* Fake film-frame mockup */}
-          <div style={{ display: "flex", gap: "3px" }}>
-            {[...Array(5)].map((_, i) => (
-              <div
-                key={i}
-                style={{
-                  width: "28px",
-                  height: "70px",
-                  background: i === 2 ? "rgba(255,77,0,0.5)" : "rgba(255,255,255,0.06)",
-                  borderRadius: "3px",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                }}
-              />
-            ))}
-          </div>
-          <div
+        <div style={{ position: "relative", height: "140px", overflow: "hidden" }}>
+          <video
+            src="/test2.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
             style={{
-              position: "absolute",
-              top: "8px",
-              left: "10px",
-              background: "#ff0000",
-              color: "#fff",
-              fontSize: "9px",
-              fontWeight: 700,
-              letterSpacing: "0.1em",
-              padding: "2px 8px",
-              borderRadius: "4px",
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
             }}
-          >
-            GRADING
-          </div>
+          />
+          
         </div>
-        <div style={{ padding: "14px 16px" }}>
-          <p style={{ color: "#f0f0f0", fontSize: "11px", fontWeight: 600, lineHeight: 1.5 }}>
-            Cinema-grade color
-            <br />
-            Your raw → Our art
-          </p>
-          <p style={{ color: "#555", fontSize: "10px", marginTop: "4px" }}>
-            relixcore.studio
-          </p>
-        </div>
+       
       </div>
 
       {/* Main headline */}
@@ -148,47 +114,35 @@ export default function Hero() {
             ref={line1Ref}
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: "clamp(80px, 14vw, 200px)",
+              fontSize: "clamp(80px, 10vw, 200px)",
               lineHeight: 0.9,
               color: "#f0f0f0",
               letterSpacing: "-0.01em",
               display: "block",
             }}
           >
-            EDIT.
+            EDIT. GRADE.
           </h1>
         </div>
-        <div style={{ overflow: "hidden" }}>
-          <h1
-            ref={line2Ref}
-            style={{
-              fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: "clamp(80px, 14vw, 200px)",
-              lineHeight: 0.9,
-              color: "#f0f0f0",
-              letterSpacing: "-0.01em",
-              display: "block",
-            }}
-          >
-            GRADE.
-          </h1>
-        </div>
+
         <div style={{ overflow: "hidden" }}>
           <h1
             ref={line3Ref}
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: "clamp(80px, 14vw, 200px)",
+              fontSize: "clamp(48px, 10vw, 160px)",
               lineHeight: 0.9,
               letterSpacing: "-0.01em",
+              paddingTop: "30px",
               display: "block",
+              whiteSpace: "nowrap",
               background: "linear-gradient(90deg, #f0f0f0 60%, #444 100%)",
               backgroundClip: "text",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
           >
-            DELIVER.
+            DELIVER THE BEST.
           </h1>
         </div>
       </div>
@@ -199,7 +153,7 @@ export default function Hero() {
         style={{
           position: "relative",
           zIndex: 1,
-          padding: "48px 40px 0",
+          padding: "38px 40px 0",
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "space-between",
@@ -251,7 +205,7 @@ export default function Hero() {
         </div>
 
         {/* Right: description + CTA */}
-        <div style={{ maxWidth: "420px", display: "flex", flexDirection: "column", gap: "24px" }}>
+        <div style={{ maxWidth: "420px", display: "flex", flexDirection: "column", paddingTop: "0px", gap: "24px" }}>
           <p style={{ color: "#888", fontSize: "15px", lineHeight: 1.7 }}>
             We transform raw footage into cinematic stories — color grading, motion
             graphics, and professional post-production for creators &amp; agencies
@@ -298,36 +252,6 @@ export default function Hero() {
               >
                 →
               </span>
-            </a>
-            <a
-              href="#showreel"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                color: "#888",
-                fontSize: "13px",
-                fontWeight: 500,
-                textDecoration: "none",
-                transition: "color 0.2s ease",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#f0f0f0")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#888")}
-            >
-              <span
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "50%",
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                ▶
-              </span>
-              Watch Reel
             </a>
           </div>
         </div>

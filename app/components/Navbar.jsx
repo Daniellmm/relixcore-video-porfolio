@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const navLinks = [
   { label: "Work", href: "#work" },
@@ -27,6 +28,8 @@ export default function Navbar() {
     <nav
       ref={navRef}
       style={{
+        paddingTop: "10px",
+        paddingBottom: "10px",
         position: "fixed",
         top: 0,
         left: 0,
@@ -58,8 +61,7 @@ export default function Navbar() {
           flexDirection: "column",
           lineHeight: 1,
         }}>
-          <span style={{ fontSize: "22px" }}>RELIXCORE</span>
-          <span style={{ fontSize: "9px", letterSpacing: "0.3em", color: "#666", fontFamily: "Inter, sans-serif", fontWeight: 400 }}>VIDEO STUDIO</span>
+         <Image src={"/logo.webp"} height={100} width={100} alt="Logo" />
         </Link>
 
         {/* Desktop Links */}
