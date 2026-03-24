@@ -44,6 +44,28 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
+
+  const brandImages = [
+    {
+      id: 1,
+      imageUrl: "/images/3.png"
+    },
+    {
+      id: 2,
+      imageUrl: "/images/4.png"
+    },
+    {
+      id: 3,
+      imageUrl: "/images/5.png"
+    },
+    {
+      id: 4,
+      imageUrl: "/images/6.png"
+    },
+
+  ]
+
+
   return (
     <section
       ref={containerRef}
@@ -75,10 +97,11 @@ export default function Hero() {
       {/* Floating preview badge — top right */}
       <div
         ref={badgeRef}
+        className="hidden lg:block"
         style={{
           position: "absolute",
           top: "100px",
-          right: "40px",
+          right: "140px",
           width: "220px",
           background: "rgba(255,255,255,0.04)",
           border: "1px solid rgba(255,255,255,0.1)",
@@ -102,9 +125,9 @@ export default function Hero() {
               display: "block",
             }}
           />
-          
+
         </div>
-       
+
       </div>
 
       {/* Main headline */}
@@ -165,35 +188,39 @@ export default function Hero() {
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {/* Avatar stack */}
           <div style={{ display: "flex", alignItems: "center", gap: "0" }}>
-            {["#ff0000", "#c9a84c", "#4d79ff", "#33cc88"].map((color, i) => (
+
+            {brandImages.map((image, id) => (
               <div
-                key={i}
+                key={image.id}
                 style={{
                   width: "36px",
                   height: "36px",
-                  borderRadius: "50%",
-                  background: `${color}33`,
-                  border: `2px solid ${color}`,
-                  marginLeft: i === 0 ? 0 : "-10px",
+                  borderRadius: "100%",
+                  marginLeft: id === 0 ? 0 : "-10px",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  color: color,
-                  zIndex: 4 - i,
-                  position: "relative",
+                  zIndex: 4 - id,
+                  position: "relative"
+                }}>
+                <img src={image.imageUrl} alt={`Brand ${image.id}`} 
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover"
                 }}
-              >
-                {["RC", "MG", "FX", "CG"][i]}
+                />
+
               </div>
             ))}
+
           </div>
+
+
           {/* Stars */}
           <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
             <div style={{ display: "flex", gap: "3px" }}>
               {[...Array(5)].map((_, i) => (
-                <span key={i} style={{ color: "#ff0000", fontSize: "16px" }}>★</span>
+                <span key={i} style={{ color: "#ffb700ff", fontSize: "16px" }}>★</span>
               ))}
             </div>
             <p style={{ color: "#888", fontSize: "13px", fontWeight: 400 }}>
@@ -203,6 +230,10 @@ export default function Hero() {
             </p>
           </div>
         </div>
+
+
+
+
 
         {/* Right: description + CTA */}
         <div style={{ maxWidth: "420px", display: "flex", flexDirection: "column", paddingTop: "0px", gap: "24px" }}>

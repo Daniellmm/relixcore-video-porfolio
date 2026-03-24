@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 const links = {
   company: [
     { label: "Work", href: "#work" },
@@ -46,21 +48,17 @@ export default function Footer() {
                 lineHeight: 1,
               }}
             >
-              RELIXCORE
-            </p>
-            <p
-              style={{
-                fontSize: "10px",
-                letterSpacing: "0.3em",
-                color: "#444",
-                marginTop: "2px",
-                fontWeight: 400,
-              }}
-            >
-              VIDEO STUDIO
+              <Image src={"/logo.webp"} height={100} width={100} alt="Logo" />
             </p>
           </div>
-          <p style={{ color: "#444", fontSize: "13px", lineHeight: 1.7, maxWidth: "260px" }}>
+          <p
+            style={{
+              color: "#444",
+              fontSize: "13px",
+              lineHeight: 1.7,
+              maxWidth: "260px",
+            }}
+          >
             Premium post-production for brands, creators, and cinematographers
             who demand more from their footage.
           </p>
@@ -80,7 +78,9 @@ export default function Footer() {
           >
             Company
           </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
             {links.company.map((l) => (
               <a
                 key={l.label}
@@ -114,7 +114,9 @@ export default function Footer() {
           >
             Follow
           </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
             {links.social.map((l) => (
               <a
                 key={l.label}
@@ -157,13 +159,27 @@ export default function Footer() {
           © {new Date().getFullYear()} RelixCore Studio. All rights reserved.
         </p>
         <div style={{ display: "flex", gap: "24px" }}>
-          <a href="#" style={{ color: "#333", fontSize: "12px", textDecoration: "none", transition: "color 0.2s ease" }}
+          <a
+            href="#"
+            style={{
+              color: "#333",
+              fontSize: "12px",
+              textDecoration: "none",
+              transition: "color 0.2s ease",
+            }}
             onMouseEnter={(e) => (e.target.style.color = "#666")}
             onMouseLeave={(e) => (e.target.style.color = "#333")}
           >
             Privacy Policy
           </a>
-          <a href="#" style={{ color: "#333", fontSize: "12px", textDecoration: "none", transition: "color 0.2s ease" }}
+          <a
+            href="#"
+            style={{
+              color: "#333",
+              fontSize: "12px",
+              textDecoration: "none",
+              transition: "color 0.2s ease",
+            }}
             onMouseEnter={(e) => (e.target.style.color = "#666")}
             onMouseLeave={(e) => (e.target.style.color = "#333")}
           >
