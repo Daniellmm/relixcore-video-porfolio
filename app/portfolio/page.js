@@ -1,140 +1,260 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import SmoothScrollProvider from "../components/SmoothScrollProvider";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import PortfolioCard from "../components/PortfolioCard";
 import { projects } from "../../lib/data";
 
+const previewImages = {
+  1: "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=80",
+  2: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80",
+  3: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80",
+  4: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80",
+  5: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+  6: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80",
+};
+
+const ITEMS_PER_PAGE = 6;
+
 export default function PortfolioPage() {
-  const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All");
-  const featured = projects[0];
+  const [activeCategory, setActiveCategory] = useState("All Categories");
+  const [page, setPage] = useState(1);
+  const [hoveredCard, setHoveredCard] = useState(null);
 
   const categories = useMemo(
-    () => ["All", ...new Set(projects.map((p) => p.category))],
+    () => ["All Categories", ...new Set(projects.map((p) => p.category))],
     []
   );
 
   const filteredProjects = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    if (activeCategory === "All Categories") return projects;
+    return projects.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
 
-    return projects.filter((project) => {
-      const matchesCategory =
-        activeCategory === "All" || project.category === activeCategory;
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
 
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        project.title.toLowerCase().includes(normalizedQuery) ||
-        project.client.toLowerCase().includes(normalizedQuery) ||
-        project.category.toLowerCase().includes(normalizedQuery);
+  const paginatedProjects = useMemo(() => {
+    const start = (page - 1) * ITEMS_PER_PAGE;
+    return filteredProjects.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredProjects, page]);
 
-      return matchesCategory && matchesQuery;
-    });
-  }, [activeCategory, query]);
+  useEffect(() => {
+    setPage(1);
+  }, [activeCategory]);
 
   return (
     <SmoothScrollProvider>
       <Navbar />
 
-      <main className="min-h-screen bg-[#060606] pb-24">
-        <section className="relative w-full h-[56vh] md:h-[64vh] flex items-end pb-16 px-6 md:px-12 lg:px-24">
-          <div className="absolute inset-0 w-full h-full">
-            <video
-              src={featured.previewVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-cover opacity-60"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#060606] via-[#060606]/40 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#060606] to-transparent opacity-80" />
+      <main style={{ minHeight: "100vh", background: "#000", paddingTop: "160px", paddingBottom: "96px" }}>
+
+        {/* ── Category Filter Bar ── */}
+        <div style={{ display: "flex", justifyContent: "center", padding: "0 20px", marginBottom: "48px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", justifyContent: "center" }}>
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  style={{
+                    padding: "9px 20px",
+                    borderRadius: "100px",
+                    fontSize: "11px",
+                    fontWeight: 600,
+                    letterSpacing: "0.13em",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                    transition: "background 0.2s ease, color 0.2s ease, border-color 0.2s ease",
+                    background: isActive ? "#ff0000" : "#ffffff",
+                    color: isActive ? "#ffffff" : "#555555",
+                    border: isActive ? "1px solid #ff0000" : "1px solid rgba(0,0,0,0.12)",
+                    boxShadow: isActive ? "0 2px 12px rgba(91,76,255,0.3)" : "none",
+                    outline: "none",
+                  }}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
+        </div>
 
-          <div className="relative z-10 max-w-2xl">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-red-500 font-bold tracking-[0.2em] text-xs uppercase font-sans border border-red-500/30 px-2 py-1 bg-red-500/10 rounded">
-                Portfolio
-              </span>
+        {/* ── Grid ── */}
+        <div style={{ maxWidth: "1220px", margin: "0 auto", padding: "0 20px" }}>
+          {paginatedProjects.length > 0 ? (
+            <div className="portfolio-grid" style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "20px",
+            }}>
+              {paginatedProjects.map((project) => {
+                const img =
+                  project.previewImage ||
+                  previewImages[project.id] ||
+                  "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80";
+
+                const isHovered = hoveredCard === project.id;
+
+                return (
+                  <Link
+                    key={project.id}
+                    href={`/portfolio/${project.id}`}
+                    onMouseEnter={() => setHoveredCard(project.id)}
+                    onMouseLeave={() => setHoveredCard(null)}
+                    style={{
+                      display: "block",
+                      position: "relative",
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      textDecoration: "none",
+                      aspectRatio: "4 / 3",
+                      background: "#1a1a1a",
+                    }}
+                  >
+                    {/* Photo */}
+                    <img
+                      src={img}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        transition: "transform 0.5s ease",
+                        transform: isHovered ? "scale(1.05)" : "scale(1)",
+                      }}
+                    />
+
+                    {/* Dark gradient at bottom */}
+                    <div style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: "linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 45%, transparent 100%)",
+                    }} />
+
+                    {/* Category badge */}
+                    <span style={{
+                      position: "absolute",
+                      top: "16px",
+                      left: "16px",
+                      padding: "5px 12px",
+                      borderRadius: "6px",
+                      fontSize: "10px",
+                      fontWeight: 700,
+                      letterSpacing: "0.13em",
+                      textTransform: "uppercase",
+                      color: "rgba(255,255,255,0.92)",
+                      background: "rgba(0,0,0,0.38)",
+                      backdropFilter: "blur(6px)",
+                      border: "1px solid rgba(255,255,255,0.12)",
+                    }}>
+                      {project.category}
+                    </span>
+
+                    {/* Title overlay – slides up on hover */}
+                    <div style={{
+                      position: "absolute",
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      padding: "20px",
+                      transform: isHovered ? "translateY(0)" : "translateY(8px)",
+                      opacity: isHovered ? 1 : 0,
+                      transition: "transform 0.3s ease, opacity 0.3s ease",
+                    }}>
+                      <p style={{
+                        color: "#ffffff",
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        letterSpacing: "0.04em",
+                        margin: 0,
+                        lineHeight: 1.3,
+                      }}>
+                        {project.title}
+                        <span style={{ color: "rgba(255,255,255,0.5)", fontWeight: 400, marginLeft: "8px" }}>
+                          [{project.client}]
+                        </span>
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
-            <h1 className="font-bebas text-6xl md:text-8xl lg:text-9xl text-white leading-none tracking-wide mb-3">
-              Explore Work
-            </h1>
-            <p className="text-neutral-300 text-sm md:text-base leading-relaxed max-w-xl">
-              Browse cinematic edits by category, search by project or client, and discover the stories behind each frame.
-            </p>
-          </div>
-        </section>
-
-        <section className="relative z-20 -mt-10 px-6 md:px-12 lg:px-24">
-          <div className="max-w-[1320px] mx-auto">
-            <div className="rounded-2xl border border-white/10 bg-[#0b0b0b]/80 backdrop-blur-xl p-4 md:p-5 mb-8">
-              <div className="flex flex-col gap-4 md:gap-5">
-                <div className="relative">
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search by title, client, or category..."
-                    className="w-full bg-[#121212] border border-white/10 rounded-xl h-12 pl-12 pr-4 text-sm text-white placeholder:text-neutral-500 outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition"
-                  />
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">
-                    🔎
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {categories.map((category) => {
-                    const isActive = activeCategory === category;
-                    return (
-                      <button
-                        key={category}
-                        type="button"
-                        onClick={() => setActiveCategory(category)}
-                        className={`px-4 h-10 rounded-full text-xs font-semibold tracking-wider uppercase transition ${
-                          isActive
-                            ? "bg-red-600 text-white border border-red-500"
-                            : "bg-[#121212] text-neutral-300 border border-white/10 hover:border-white/20 hover:text-white"
-                        }`}
-                      >
-                        {category}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+          ) : (
+            <div style={{ textAlign: "center", padding: "96px 0" }}>
+              <p style={{ color: "#666", fontSize: "16px" }}>No projects in this category.</p>
             </div>
+          )}
 
-            <div className="flex items-center justify-between gap-3 mb-5">
-              <h2 className="font-bebas text-4xl md:text-5xl text-white tracking-wide">
-                Selected Projects
-              </h2>
-              <p className="text-xs md:text-sm uppercase tracking-[0.14em] text-neutral-400">
-                {filteredProjects.length} results
-              </p>
+          {/* ── Pagination ── */}
+          {totalPages > 1 && (
+            <div style={{ marginTop: "48px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setPage(n)}
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "50%",
+                    fontSize: "13px",
+                    fontWeight: 500,
+                    cursor: "pointer",
+                    transition: "background 0.2s ease, color 0.2s ease",
+                    background: n === page ? "#111111" : "#ffffff",
+                    color: n === page ? "#ffffff" : "#555555",
+                    border: n === page ? "1px solid #111111" : "1px solid rgba(0,0,0,0.12)",
+                    outline: "none",
+                  }}
+                >
+                  {n}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+                disabled={page === totalPages}
+                style={{
+                  width: "40px",
+                  height: "40px",
+                  borderRadius: "50%",
+                  fontSize: "14px",
+                  cursor: page === totalPages ? "not-allowed" : "pointer",
+                  transition: "background 0.2s ease",
+                  background: "#ffffff",
+                  color: "#555555",
+                  border: "1px solid rgba(0,0,0,0.12)",
+                  opacity: page === totalPages ? 0.35 : 1,
+                  outline: "none",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                →
+              </button>
             </div>
-
-            {filteredProjects.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {filteredProjects.map((project) => (
-                  <div key={project.id} className="h-[420px]">
-                    <PortfolioCard project={project} />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-white/10 bg-[#0b0b0b] py-16 text-center">
-                <p className="text-neutral-300 text-lg">No projects found.</p>
-                <p className="text-neutral-500 text-sm mt-2">
-                  Try another search or choose a different filter.
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
+          )}
+        </div>
       </main>
+
+      {/* Responsive grid: 2-col on tablet, 1-col on mobile */}
+      <style>{`
+        @media (max-width: 900px) {
+          .portfolio-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 560px) {
+          .portfolio-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
 
       <Footer />
     </SmoothScrollProvider>
