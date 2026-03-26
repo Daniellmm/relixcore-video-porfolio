@@ -131,10 +131,11 @@ export default function Hero() {
       </div>
 
       {/* Main headline */}
-      <div style={{ position: "relative", zIndex: 1, padding: "0 40px" }}>
+      <div className="hero-headline-wrap" style={{ position: "relative", zIndex: 1, padding: "0 40px" }}>
         <div style={{ overflow: "hidden" }}>
           <h1
             ref={line1Ref}
+            className="hero-line1"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(80px, 10vw, 200px)",
@@ -151,6 +152,7 @@ export default function Hero() {
         <div style={{ overflow: "hidden" }}>
           <h1
             ref={line3Ref}
+            className="hero-line3"
             style={{
               fontFamily: "'Bebas Neue', sans-serif",
               fontSize: "clamp(48px, 10vw, 160px)",
@@ -290,6 +292,7 @@ export default function Hero() {
 
       {/* Stats bar */}
       <div
+      
         style={{
           position: "relative",
           zIndex: 1,
@@ -297,13 +300,15 @@ export default function Hero() {
           padding: "24px 0 0",
           borderTop: "1px solid rgba(255,255,255,0.06)",
           display: "flex",
-          gap: "60px",
+          gap: "20px",
           flexWrap: "wrap",
         }}
       >
         {stats.map((s) => (
           <div key={s.label}>
+            
             <p
+            className="stats-bar"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "42px",
@@ -319,6 +324,14 @@ export default function Hero() {
           </div>
         ))}
       </div>
+      <style>{`
+        @media (max-width: 600px) {
+          .hero-headline-wrap { padding: 0 20px !important; }
+          .hero-line1 { font-size: 36px !important; }
+          .hero-line3 { font-size: 36px !important; white-space: normal !important; }
+          .stats-bar { font-size: 24px !important; }
+        }
+      `}</style>
     </section>
   );
 }

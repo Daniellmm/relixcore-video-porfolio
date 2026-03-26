@@ -78,6 +78,7 @@ export default function CTA() {
         </span>
 
         <h2
+        className="cta-headline"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
             fontSize: "clamp(56px, 10vw, 130px)",
@@ -169,10 +170,16 @@ export default function CTA() {
               e.currentTarget.style.background = "transparent";
             }}
           >
-            hello@relixcore.studio
+           relixcore@gmail.com
           </a>
         </div>
       </div>
+      <style>{`
+        @media (max-width: 600px) {
+          
+          .cta-headline { font-size: 36px !important; }
+        }
+      `}</style>
     </section>
   );
 }
