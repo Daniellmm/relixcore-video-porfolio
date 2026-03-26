@@ -175,6 +175,7 @@ export default function Hero() {
       {/* Bottom row */}
       <div
         ref={bottomRef}
+        className="bottom-row"
         style={{
           position: "relative",
           zIndex: 1,
@@ -292,7 +293,7 @@ export default function Hero() {
 
       {/* Stats bar */}
       <div
-      
+        className="stats-bar-wrap"
         style={{
           position: "relative",
           zIndex: 1,
@@ -330,6 +331,8 @@ export default function Hero() {
           .hero-line1 { font-size: 36px !important; }
           .hero-line3 { font-size: 36px !important; white-space: normal !important; }
           .stats-bar { font-size: 24px !important; }
+          .stats-bar-wrap { margin: 60px 20px 0 !important; }
+          .bottom-row { padding: 38px 20px 0 !important; }
         }
       `}</style>
     </section>
