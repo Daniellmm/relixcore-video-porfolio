@@ -1,136 +1,275 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+import { useRef, useState } from "react";
+import Link from "next/link";
 
 export default function ProjectDetailContent({ project }) {
-  const containerRef = useRef(null);
-  const sectionsRef = useRef([]);
   const [sliderPos, setSliderPos] = useState(50);
   const sliderRef = useRef(null);
   const isDragging = useRef(false);
 
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      sectionsRef.current.forEach((section) => {
-        if (!section) return;
-        gsap.fromTo(
-          section,
-          { opacity: 0, y: 40 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 85%",
-            },
-          }
-        );
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
-  // Before/After Slider Handlers
   const handleMove = (e) => {
     if (!isDragging.current || !sliderRef.current) return;
     const rect = sliderRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
-    const percentage = (x / rect.width) * 100;
-    setSliderPos(percentage);
+    setSliderPos((x / rect.width) * 100);
   };
-  
+
   const handleTouchMove = (e) => {
     if (!isDragging.current || !sliderRef.current) return;
     const rect = sliderRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(e.touches[0].clientX - rect.left, rect.width));
-    const percentage = (x / rect.width) * 100;
-    setSliderPos(percentage);
+    setSliderPos((x / rect.width) * 100);
   };
 
-  return (
-    <div ref={containerRef} className="bg-[#060606] min-h-screen text-neutral-100">
-      
-      {/* 1. Fullscreen Video Embed */}
-      <section className="relative w-full h-screen bg-black flex items-center justify-center overflow-hidden">
-        {/* We use an iframe for YouTube/Vimeo. If it's Youtube, append ?autoplay=1&mute=1&loop=1 potentially */}
-        <iframe 
-          className="absolute inset-0 w-full h-full object-cover pointer-events-auto"
-          src={`${project.fullVideoUrl}?autoplay=1&mute=1&loop=1&controls=0&showinfo=0`}
-          frameBorder="0"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-          style={{ minHeight: "100vh" }}
-        ></iframe>
-        
-        {/* Gradient overlay for text readability if we wanted text over video, 
-            but usually video embeds fill the screen. 
-            We'll add a slight gradient at the bottom so it fades into the dark background below. */}
-        <div className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-[#060606] to-transparent pointer-events-none"></div>
-      </section>
+  const accent = project.accent || "#ff0000";
 
-      {/* 2. Project Title & Description */}
-      <section 
-        ref={(el) => (sectionsRef.current[0] = el)} 
-        className="max-w-[1000px] mx-auto px-6 py-24 md:py-32"
-      >
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-[1px]" style={{ background: project.accent }} />
-          <span 
-            style={{ color: project.accent }} 
-            className="text-xs font-bold tracking-[0.2em] uppercase font-sans"
-          >
+  return (
+    <div style={{ background: "#080808", minHeight: "100vh", color: "#e8e8e8" }}>
+
+      {/* ── Back nav ── */}
+      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "108px 40px 0" }}>
+        <Link
+          href="/portfolio"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            color: "#666",
+            fontSize: "12px",
+            fontWeight: 600,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            textDecoration: "none",
+            transition: "color 0.2s",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#e8e8e8")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
+        >
+          ← Back to Portfolio
+        </Link>
+      </div>
+
+      {/* ── Hero header ── */}
+      <header style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 40px 0" }}>
+        {/* Category pill */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
+          <span style={{
+            display: "inline-block",
+            padding: "5px 14px",
+            borderRadius: "100px",
+            border: `1px solid ${accent}44`,
+            fontSize: "10px",
+            fontWeight: 700,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: accent,
+          }}>
             {project.category}
           </span>
         </div>
-        
-        <h1 className="font-bebas text-6xl md:text-8xl xl:text-9xl tracking-wide mb-8 leading-none">
-          {project.title}
-        </h1>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          <div className="md:col-span-2">
-            <p className="text-neutral-400 text-lg md:text-xl leading-relaxed font-sans font-light">
+
+        {/* Title + meta row */}
+        <div className="pdc-hero-row" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
+          <h1 style={{
+            fontFamily: "'Bebas Neue', sans-serif",
+            fontSize: "clamp(56px, 8vw, 110px)",
+            letterSpacing: "0.04em",
+            lineHeight: 0.92,
+            color: "#f0f0f0",
+            margin: 0,
+          }}>
+            {project.title}
+          </h1>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px", paddingBottom: "8px" }}>
+            <p style={{ margin: 0, fontSize: "11px", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#444" }}>Client</p>
+            <p style={{ margin: 0, fontSize: "18px", fontWeight: 500, color: "#c0c0c0" }}>{project.client}</p>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.07)", margin: "32px 0 0" }} />
+      </header>
+
+      {/* ── Video Player ── */}
+      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 40px 0" }}>
+        <div style={{
+          position: "relative",
+          width: "100%",
+          paddingTop: "56.25%", /* 16:9 */
+          borderRadius: "16px",
+          overflow: "hidden",
+          background: "#0e0e0e",
+          border: "1px solid rgba(255,255,255,0.06)",
+        }}>
+          <iframe
+            src={`${project.fullVideoUrl}?autoplay=0&rel=0&modestbranding=1`}
+            title={project.title}
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+            }}
+          />
+        </div>
+      </div>
+
+      {/* ── Description + meta ── */}
+      <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "72px 40px" }}>
+        <div className="pdc-overview" style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: "80px", alignItems: "start" }}>
+
+          {/* Left: description */}
+          <div>
+            <p style={{
+              fontSize: "11px",
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: accent,
+              marginBottom: "20px",
+            }}>
+              About this project
+            </p>
+            <p style={{
+              fontSize: "18px",
+              lineHeight: 1.75,
+              color: "#888",
+              fontWeight: 300,
+              margin: 0,
+            }}>
               {project.description}
             </p>
           </div>
-          <div className="md:col-span-1 space-y-6">
-            <div>
-              <p className="text-neutral-600 text-xs tracking-widest uppercase mb-1 font-bold">Client</p>
-              <p className="text-xl font-medium">{project.client}</p>
-            </div>
-            {/* Add more metadata if needed (e.g., Year, Director) */}
+
+          {/* Right: meta card */}
+          <div style={{
+            background: "#0e0e0e",
+            border: "1px solid rgba(255,255,255,0.06)",
+            borderRadius: "16px",
+            padding: "32px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "28px",
+          }}>
+            <MetaItem label="Client" value={project.client} />
+            <MetaItem label="Category" value={project.category} />
+            <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.06)" }} />
+            <a
+              href={project.fullVideoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                padding: "12px 24px",
+                borderRadius: "100px",
+                background: accent,
+                color: "#fff",
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                transition: "opacity 0.2s",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.82")}
+              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+            >
+              Watch Full Video →
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 3. Editing Breakdown */}
-      <section 
-        ref={(el) => (sectionsRef.current[1] = el)} 
-        className="max-w-[1440px] mx-auto px-6 py-16"
-      >
-        <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-8 md:p-16">
-          <h2 className="font-bebas text-4xl md:text-5xl tracking-wide mb-12">
-            THE <span className="text-neutral-500">APPROACH</span>
+      {/* ── Process / Approach ── */}
+      <section style={{ background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,0.05)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "80px 40px" }}>
+          <p style={{
+            fontSize: "11px",
+            fontWeight: 700,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            color: accent,
+            marginBottom: "12px",
+          }}>
+            Process
+          </p>
+          <h2 style={{
+            fontFamily: "'Bebas Neue', sans-serif",
+            fontSize: "clamp(36px, 5vw, 60px)",
+            letterSpacing: "0.06em",
+            color: "#f0f0f0",
+            margin: "0 0 56px",
+          }}>
+            The Approach
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+
+          <div className="pdc-process" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "32px" }}>
             {project.editingBreakdown.map((item, i) => (
-              <div key={i} className="relative">
-                <div className="text-5xl font-bebas text-white/5 absolute -top-4 -left-2 tracking-tighter select-none">
+              <div
+                key={i}
+                style={{
+                  background: "#111",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  borderRadius: "16px",
+                  padding: "32px",
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+              >
+                {/* Ghost number */}
+                <span style={{
+                  position: "absolute",
+                  top: "-10px",
+                  right: "20px",
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: "96px",
+                  color: "rgba(255,255,255,0.03)",
+                  lineHeight: 1,
+                  userSelect: "none",
+                }}>
                   0{i + 1}
+                </span>
+
+                {/* Step number badge */}
+                <div style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "50%",
+                  border: `1px solid ${accent}55`,
+                  color: accent,
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  marginBottom: "20px",
+                }}>
+                  {String(i + 1).padStart(2, "0")}
                 </div>
-                <h3 className="text-xl font-semibold mb-3 relative z-10" style={{ color: project.accent }}>
+
+                <h3 style={{
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  letterSpacing: "0.04em",
+                  color: "#e8e8e8",
+                  marginBottom: "12px",
+                }}>
                   {item.step}
                 </h3>
-                <p className="text-neutral-400 text-sm leading-relaxed relative z-10">
+                <p style={{
+                  fontSize: "14px",
+                  lineHeight: 1.7,
+                  color: "#666",
+                  margin: 0,
+                }}>
                   {item.detail}
                 </p>
               </div>
@@ -139,76 +278,206 @@ export default function ProjectDetailContent({ project }) {
         </div>
       </section>
 
-      {/* 4. Before vs After Comparison */}
-      <section 
-        ref={(el) => (sectionsRef.current[2] = el)} 
-        className="max-w-[1000px] mx-auto px-6 py-24 md:py-32"
-      >
-         <h2 className="font-bebas text-4xl md:text-5xl tracking-wide mb-8 text-center">
-            COLOR & <span className="text-neutral-500">COMPOSITING</span>
-         </h2>
-         <p className="text-center text-neutral-400 mb-12 max-w-2xl mx-auto">
-            Slide to see the transformation from raw log footage to the final graded, stylized deliverable.
-         </p>
+      {/* ── Before / After ── */}
+      <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "80px 40px" }}>
+        <p style={{
+          fontSize: "11px",
+          fontWeight: 700,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: accent,
+          marginBottom: "12px",
+        }}>
+          Color & Compositing
+        </p>
+        <h2 style={{
+          fontFamily: "'Bebas Neue', sans-serif",
+          fontSize: "clamp(36px, 5vw, 60px)",
+          letterSpacing: "0.06em",
+          color: "#f0f0f0",
+          margin: "0 0 16px",
+        }}>
+          Before vs After
+        </h2>
+        <p style={{ fontSize: "15px", color: "#666", margin: "0 0 40px" }}>
+          Drag the handle to compare the raw log footage with the final graded deliverable.
+        </p>
 
-         <div 
-            ref={sliderRef}
-            className="relative w-full aspect-video rounded-xl overflow-hidden touch-none select-none cursor-ew-resize bg-neutral-900 border border-white/5"
-            onMouseMove={handleMove}
-            onTouchMove={handleTouchMove}
-            onMouseDown={() => { isDragging.current = true; }}
-            onMouseUp={() => { isDragging.current = false; }}
-            onMouseLeave={() => { isDragging.current = false; }}
-            onTouchStart={() => { isDragging.current = true; }}
-            onTouchEnd={() => { isDragging.current = false; }}
-         >
-           {/* 'After' Image (Base) */}
-           <div className="absolute inset-0 w-full h-full text-center flex items-center justify-center text-neutral-600 text-xl font-bebas">
-             {/* Fallback text if image fails to load */}
-             FINAL RENDER (Placeholder)
-           </div>
-           <div className="absolute inset-0 w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${project.beforeVsAfter.after})` }} />
+        <div
+          ref={sliderRef}
+          onMouseMove={handleMove}
+          onTouchMove={handleTouchMove}
+          onMouseDown={() => { isDragging.current = true; }}
+          onMouseUp={() => { isDragging.current = false; }}
+          onMouseLeave={() => { isDragging.current = false; }}
+          onTouchStart={() => { isDragging.current = true; }}
+          onTouchEnd={() => { isDragging.current = false; }}
+          style={{
+            position: "relative",
+            width: "100%",
+            paddingTop: "56.25%",
+            borderRadius: "16px",
+            overflow: "hidden",
+            background: "#111",
+            border: "1px solid rgba(255,255,255,0.08)",
+            cursor: "ew-resize",
+            touchAction: "none",
+            userSelect: "none",
+          }}
+        >
+          {/* After image (base layer) */}
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url(${project.beforeVsAfter.after})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }} />
+          <span style={{
+            position: "absolute",
+            top: "16px",
+            right: "16px",
+            padding: "5px 12px",
+            borderRadius: "6px",
+            background: "rgba(0,0,0,0.55)",
+            backdropFilter: "blur(8px)",
+            fontSize: "10px",
+            fontWeight: 700,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: "#fff",
+          }}>
+            Final
+          </span>
 
-           {/* 'Before' Image (Clipped) */}
-           <div 
-             className="absolute inset-0 h-full bg-cover bg-center" 
-             style={{ 
-               width: `${sliderPos}%`,
-               backgroundImage: `url(${project.beforeVsAfter.before})`,
-               borderRight: `2px solid ${project.accent}`,
-               boxShadow: `2px 0 15px rgba(0,0,0,0.5)`
-             }}
-           >
-             <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded text-xs font-bold tracking-widest uppercase">
-               RAW / LOG
-             </div>
-           </div>
-           
-           <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded text-xs font-bold tracking-widest uppercase text-white pointer-events-none">
-             FINAL
-           </div>
+          {/* Before image (clipped) */}
+          <div style={{
+            position: "absolute",
+            inset: 0,
+            width: `${sliderPos}%`,
+            backgroundImage: `url(${project.beforeVsAfter.before})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            borderRight: `2px solid ${accent}`,
+          }}>
+            <span style={{
+              position: "absolute",
+              top: "16px",
+              left: "16px",
+              padding: "5px 12px",
+              borderRadius: "6px",
+              background: "rgba(0,0,0,0.55)",
+              backdropFilter: "blur(8px)",
+              fontSize: "10px",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "#fff",
+            }}>
+              Raw / Log
+            </span>
+          </div>
 
-           {/* Drag Handle */}
-           <div 
-             className="absolute top-0 bottom-0 flex items-center justify-center pointer-events-none drop-shadow-2xl"
-             style={{ left: `calc(${sliderPos}% - 14px)` }}
-           >
-             <div className="w-7 h-14 bg-white/90 rounded-full flex items-center justify-center gap-1 backdrop-blur-sm border border-black/10">
-               <div className="w-0.5 h-6 bg-black rounded-full" />
-               <div className="w-0.5 h-6 bg-black rounded-full" />
-             </div>
-           </div>
-         </div>
+          {/* Drag handle */}
+          <div style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: `calc(${sliderPos}% - 20px)`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            pointerEvents: "none",
+          }}>
+            <div style={{
+              width: "40px",
+              height: "40px",
+              borderRadius: "50%",
+              background: "#fff",
+              border: `2px solid ${accent}`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "3px",
+              boxShadow: "0 2px 16px rgba(0,0,0,0.5)",
+            }}>
+              <div style={{ width: "2px", height: "14px", background: "#333", borderRadius: "2px" }} />
+              <div style={{ width: "2px", height: "14px", background: "#333", borderRadius: "2px" }} />
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* 5. Next Project (Optional Footer Teaser) */}
-      <section className="bg-black py-24 text-center">
-         <p className="text-neutral-500 font-bold tracking-[0.2em] text-xs mb-4 uppercase">Continue Exploring</p>
-         <h2 className="font-bebas text-5xl md:text-7xl text-white hover:text-[#ff0000] cursor-pointer transition-colors duration-300">
-             <a href="/portfolio">BACK TO PORTFOLIO</a>
-         </h2>
+      {/* ── Responsive overrides ── */}
+      <style>{`
+        @media (max-width: 900px) {
+          .pdc-overview { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .pdc-process { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 600px) {
+          .pdc-process { grid-template-columns: 1fr !important; }
+          .pdc-hero-row { flex-direction: column !important; align-items: flex-start !important; }
+        }
+      `}</style>
+
+      {/* ── Back to portfolio CTA ── */}
+      <section style={{
+        borderTop: "1px solid rgba(255,255,255,0.05)",
+        padding: "80px 40px",
+        textAlign: "center",
+      }}>
+        <p style={{
+          fontSize: "11px",
+          fontWeight: 700,
+          letterSpacing: "0.2em",
+          textTransform: "uppercase",
+          color: "#444",
+          marginBottom: "20px",
+        }}>
+          Continue Exploring
+        </p>
+        <Link
+          href="/portfolio"
+          style={{
+            fontFamily: "'Bebas Neue', sans-serif",
+            fontSize: "clamp(48px, 7vw, 88px)",
+            letterSpacing: "0.06em",
+            color: "#f0f0f0",
+            textDecoration: "none",
+            transition: "color 0.25s",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = accent)}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#f0f0f0")}
+        >
+          Back to Portfolio
+        </Link>
       </section>
 
+    </div>
+  );
+}
+
+function MetaItem({ label, value }) {
+  return (
+    <div>
+      <p style={{
+        margin: "0 0 4px",
+        fontSize: "10px",
+        fontWeight: 700,
+        letterSpacing: "0.16em",
+        textTransform: "uppercase",
+        color: "#444",
+      }}>
+        {label}
+      </p>
+      <p style={{
+        margin: 0,
+        fontSize: "16px",
+        fontWeight: 500,
+        color: "#c0c0c0",
+      }}>
+        {value}
+      </p>
     </div>
   );
 }
