@@ -8,38 +8,38 @@ import styles from "./Showreel.module.css";
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
-// Public domain sample videos from Google's open CDN
+// Replace these placeholder URLs with your own video files when ready
 const GALLERY_VIDEOS = [
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    label: "Cinematic fire",
+    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
+    label: "Cinematic reel",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
     label: "Action sequence",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     label: "Dynamic visuals",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
     label: "Cinematic drive",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     label: "Epic moment",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
+    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
     label: "On location shoot",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     label: "Sci-fi reel",
   },
   {
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4",
+    src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
     label: "Commercial production",
   },
 ];
