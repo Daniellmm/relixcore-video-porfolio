@@ -1,28 +1,48 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
 
 export default function LenisProvider({ children }) {
+  const lenisRef = React.useRef(null);
+
   useEffect(() => {
     const lenis = new Lenis({
-      smooth: true,           // enable smooth scrolling
-      // optional tweaks you can play with:
-      // duration: 1.2,
-      // easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smooth: true,           
+      duration: 1.5,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
+    lenisRef.current = lenis;
 
-    // Lenis needs to be ticked on every RAF
     const raf = (time) => {
       lenis.raf(time);
       requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);
 
-    // clean‑up when the component unmounts (e.g. navigation)
-    return () => lenis.destroy();
-  }, []);
+    // Helper to scroll to hash target using Lenis
+    const scrollToHash = () => {
+      const { hash } = window.location;
+      if (hash) {
+        const el = document.querySelector(hash);
+        if (el) {
+          // lenis.scrollTo accepts pixel value or element
+          lenis.scrollTo(el, { offset: 0, immediate: false, duration: 0.6 });
+        }
+      }
+    };
 
-  // just render the children – Lenis works behind the scenes
+    // Initial load with hash (e.g., direct link to /#services)
+    scrollToHash();
+
+    // Listen for hash changes (e.g., clicking a hash link)
+    window.addEventListener("hashchange", scrollToHash);
+
+    // Clean‑up listeners on unmount
+    return () => {
+      window.removeEventListener("hashchange", scrollToHash);
+      lenis.destroy();
+    };
+  }, []);
   return <>{children}</>;
 }
