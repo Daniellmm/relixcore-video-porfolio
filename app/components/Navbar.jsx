@@ -7,9 +7,9 @@ import Image from "next/image";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
-  { label: "About", href: "/about" },
 ];
 
 export default function Navbar() {

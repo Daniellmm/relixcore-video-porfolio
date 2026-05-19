@@ -112,8 +112,8 @@ export default function Services() {
           <span style={{ color: "#222" }}>WE OFFER</span>
         </h2>
         <p style={{ color: "#555", fontSize: "14px", maxWidth: "320px", lineHeight: 1.7 }}>
-          End-to-end post-production for cinematographers, brands, and agencies
-          who demand precision and cinematic quality.
+          End-to-end creative and digital solutions for brands, businesses, 
+          and agencies that demand strategy, precision, and high-quality execution.
         </p>
       </div>
 

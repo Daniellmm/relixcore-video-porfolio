@@ -251,9 +251,9 @@ export default function Hero() {
         {/* Right: description + CTA */}
         <div style={{ maxWidth: "420px", display: "flex", flexDirection: "column", paddingTop: "0px", gap: "24px" }}>
           <p style={{ color: "#888", fontSize: "15px", lineHeight: 1.7 }}>
-            We transform raw footage into cinematic stories — color grading, motion
-            graphics, and professional post-production for creators &amp; agencies
-            worldwide.
+           We transform ideas into impactful digital experiences from videography, 
+           post-production, and motion graphics to web development, branding, 
+           social media management, and creative training for brands and agencies worldwide.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <a

@@ -59,8 +59,8 @@ export default function Footer() {
               maxWidth: "260px",
             }}
           >
-            Premium post-production for brands, creators, and cinematographers
-            who demand more from their footage.
+           Premium creative and digital solutions for brands, businesses, 
+           and creators who demand excellence from their online presence and content.
           </p>
         </div>
 

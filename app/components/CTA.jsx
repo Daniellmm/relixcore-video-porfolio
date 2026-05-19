@@ -78,18 +78,19 @@ export default function CTA() {
         </span>
 
         <h2
-        className="cta-headline"
+          className="cta-headline"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
-            fontSize: "clamp(56px, 10vw, 130px)",
+            fontSize: "clamp(56px, 4vw, 130px)",
             lineHeight: 0.95,
             color: "#f0f0f0",
             marginBottom: "32px",
           }}
         >
           READY TO
+
           <br />
-          TRANSFORM
+          TRANSFORM YOUR
           <br />
           <span
             style={{
@@ -99,7 +100,7 @@ export default function CTA() {
               WebkitTextFillColor: "transparent",
             }}
           >
-            YOUR FOOTAGE?
+            BRAND & DIGITAL PRESENCE?
           </span>
         </h2>
 
@@ -112,8 +113,7 @@ export default function CTA() {
             margin: "0 auto 48px",
           }}
         >
-          Send us your footage and brief. We'll get back to you within 24 hours
-          with a quote and timeline.
+          Send us your project details and goals. We’ll get back to you within 24 hours with a tailored quote, strategy, and timeline.
         </p>
 
         <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
@@ -170,7 +170,7 @@ export default function CTA() {
               e.currentTarget.style.background = "transparent";
             }}
           >
-           relixcore@gmail.com
+            relixcore@gmail.com
           </a>
         </div>
       </div>
