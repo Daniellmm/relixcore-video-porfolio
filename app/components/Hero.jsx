@@ -127,7 +127,7 @@ export default function Hero() {
           /> */}
           <iframe
             title="vimeo-player"
-            src="https://player.vimeo.com/video/1193308369?h=473b83d5ab&autoplay=1&loop=1&muted=1&background=1"
+            src="https://player.vimeo.com/video/1193529706?h=473b83d5ab&autoplay=1&loop=1&muted=1&background=1"
             width="100%"
             height="100%"
             frameBorder="0"

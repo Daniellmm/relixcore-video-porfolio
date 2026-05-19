@@ -19,7 +19,7 @@ const GALLERY_VIDEOS = [
     label: "Cinematic drive",
   },
   {
-   src:"https://vimeo.com/1193308369?share=copy&fl=sv&fe=ci",
+   src:"https://player.vimeo.com/video/1193529706?share=copy&fl=sv&fe=ci",
     label: "Dynamic visuals",
   },
   {
@@ -35,11 +35,11 @@ const GALLERY_VIDEOS = [
     label: "On location shoot",
   },
   {
-   src:"https://player.vimeo.com/video/1193320551?h=4bd36d4255",
+  src:"https://player.vimeo.com/video/1193528638?share=copy&fl=sv&fe=ci",
     label: "Sci-fi reel",
   },
   {
-    src:"https://player.vimeo.com/video/1193320551?h=4bd36d4255",
+    src:"https://player.vimeo.com/video/1193528638?share=copy&fl=sv&fe=ci",
     label: "Commercial production",
   },
 ];
