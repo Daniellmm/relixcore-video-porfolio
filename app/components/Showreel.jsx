@@ -9,38 +9,48 @@ import styles from "./Showreel.module.css";
 gsap.registerPlugin(ScrollTrigger, Flip);
 
 // Replace these placeholder URLs with your own video files when ready
-const GALLERY_VIDEOS = [
+const GALLERY_MEDIA = [
+  // Video entries
+ 
   {
-   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-    label: "Cinematic drive",
-  },
-  {
-   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-    label: "Cinematic drive",
-  },
-  {
-   src:"https://player.vimeo.com/video/1193529706?share=copy&fl=sv&fe=ci",
-    label: "Dynamic visuals",
-  },
-  {
-   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-    label: "Cinematic drive",
-  },
-  {
-    src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-    label: "Epic moment",
-  },
-  {
-    src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+    src: "/images/test.png",
     label: "On location shoot",
+    type: "image",
   },
   {
-  src:"https://player.vimeo.com/video/1193528638?share=copy&fl=sv&fe=ci",
-    label: "Sci-fi reel",
+    src: "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHdlYiUyMGRldmVsb3BtZW50fGVufDB8fDB8fHww",
+    label: "Cinematic drive",
+    type: "image",
   },
   {
-    src:"https://player.vimeo.com/video/1193528638?share=copy&fl=sv&fe=ci",
-    label: "Commercial production",
+    src: "https://player.vimeo.com/video/1193529706?share=copy&fl=sv&fe=ci",
+    label: "Dynamic visuals",
+    type: "video",
+  },
+  // {
+  //   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+  //   label: "Cinematic drive",
+  //   type: "video",
+  // },
+  // {
+  //   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+  //   label: "Epic moment",
+  //   type: "video",
+  // },
+   {
+    src: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHBob3RvZ3JhcGh5fGVufDB8fDB8fHww",
+    label: "Cinematic drive",
+    type: "image",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGdyYXBoaWMlMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
+    label: "Stunning still",
+    type: "image",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1614963326505-843868e1d83a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8dmlkZW8lMjBlZGl0aW5nfGVufDB8fDB8fHww",
+    label: "Creative capture",
+    type: "image",
   },
 ];
 
@@ -127,17 +137,18 @@ export default function Showreel() {
           id="bento-gallery-main"
           ref={galleryRef}
         >
-          {GALLERY_VIDEOS.map((vid, i) => {
-            const isVimeo = vid.src.includes("vimeo.com");
+          {GALLERY_MEDIA.map((item, i) => {
+            const isVimeo = item.src.includes("vimeo.com");
             let iframeSrc = "";
-            
+
             if (isVimeo) {
-              const videoIdMatch = vid.src.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)/);
-              const videoId = videoIdMatch ? videoIdMatch[1] : "";
-              const hashMatch = vid.src.match(/[?&]h=([^&]+)/);
-              const hashParam = hashMatch ? `&h=${hashMatch[1]}` : "";
-              
-              iframeSrc = `https://player.vimeo.com/video/${videoId}?background=1&autoplay=1&loop=1&byline=0&title=0${hashParam}`;
+              if (isVimeo) {
+                const videoIdMatch = item.src.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)/);
+                const videoId = videoIdMatch ? videoIdMatch[1] : "";
+                const hashMatch = item.src.match(/[?&]h=([^&]+)/);
+                const hashParam = hashMatch ? `&h=${hashMatch[1]}` : "";
+                iframeSrc = `https://player.vimeo.com/video/${videoId}?background=1&autoplay=1&loop=1&byline=0&title=0${hashParam}`;
+              }
             }
 
             return (
@@ -147,22 +158,29 @@ export default function Showreel() {
                     src={iframeSrc}
                     style={{ width: "100%", height: "100%", border: "none", pointerEvents: "none" }}
                     allow="autoplay; fullscreen; picture-in-picture"
-                    title={vid.label}
+                    title={item.label}
+                  />
+                ) : item.type === "image" ? (
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 ) : (
                   <video
-                    src={vid.src}
+                    src={item.src}
                     autoPlay
                     muted
                     loop
                     playsInline
                     preload="auto"
-                    aria-label={vid.label}
+                    aria-label={item.label}
                   />
                 )}
               </div>
             );
           })}
+
         </div>
       </div>
     </section>
