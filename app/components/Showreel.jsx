@@ -11,35 +11,35 @@ gsap.registerPlugin(ScrollTrigger, Flip);
 // Replace these placeholder URLs with your own video files when ready
 const GALLERY_VIDEOS = [
   {
-    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
-    label: "Cinematic reel",
-  },
-  {
-    src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-    label: "Action sequence",
-  },
-  {
-    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    label: "Dynamic visuals",
-  },
-  {
-    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
+   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
     label: "Cinematic drive",
   },
   {
-    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    label: "Epic moment",
+   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+    label: "Cinematic drive",
   },
   {
-    src: "https://media.w3.org/2010/05/sintel/trailer.mp4",
-    label: "On location shoot",
+   src:"https://vimeo.com/1193308369?share=copy&fl=sv&fe=ci",
+    label: "Dynamic visuals",
   },
   {
-    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    label: "Sci-fi reel",
+   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+    label: "Cinematic drive",
   },
   {
     src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+    label: "Epic moment",
+  },
+  {
+    src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
+    label: "On location shoot",
+  },
+  {
+   src:"https://player.vimeo.com/video/1193320551?h=4bd36d4255",
+    label: "Sci-fi reel",
+  },
+  {
+    src:"https://player.vimeo.com/video/1193320551?h=4bd36d4255",
     label: "Commercial production",
   },
 ];
@@ -127,19 +127,42 @@ export default function Showreel() {
           id="bento-gallery-main"
           ref={galleryRef}
         >
-          {GALLERY_VIDEOS.map((vid, i) => (
-            <div className={styles.bentoItem} key={i}>
-              <video
-                src={vid.src}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-label={vid.label}
-              />
-            </div>
-          ))}
+          {GALLERY_VIDEOS.map((vid, i) => {
+            const isVimeo = vid.src.includes("vimeo.com");
+            let iframeSrc = "";
+            
+            if (isVimeo) {
+              const videoIdMatch = vid.src.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)/);
+              const videoId = videoIdMatch ? videoIdMatch[1] : "";
+              const hashMatch = vid.src.match(/[?&]h=([^&]+)/);
+              const hashParam = hashMatch ? `&h=${hashMatch[1]}` : "";
+              
+              iframeSrc = `https://player.vimeo.com/video/${videoId}?background=1&autoplay=1&loop=1&byline=0&title=0${hashParam}`;
+            }
+
+            return (
+              <div className={styles.bentoItem} key={i}>
+                {isVimeo ? (
+                  <iframe
+                    src={iframeSrc}
+                    style={{ width: "100%", height: "100%", border: "none", pointerEvents: "none" }}
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    title={vid.label}
+                  />
+                ) : (
+                  <video
+                    src={vid.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-label={vid.label}
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

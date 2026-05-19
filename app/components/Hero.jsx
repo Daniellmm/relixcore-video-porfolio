@@ -112,7 +112,7 @@ export default function Hero() {
         }}
       >
         <div style={{ position: "relative", height: "140px", overflow: "hidden" }}>
-          <video
+          {/* <video
             src="/test2.mp4"
             autoPlay
             loop
@@ -124,7 +124,17 @@ export default function Hero() {
               objectFit: "cover",
               display: "block",
             }}
-          />
+          /> */}
+          <iframe
+            title="vimeo-player"
+            src="https://player.vimeo.com/video/1193308369?h=473b83d5ab&autoplay=1&loop=1&muted=1&background=1"
+            width="100%"
+            height="100%"
+            frameBorder="0"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+          ></iframe>
 
         </div>
 
@@ -205,12 +215,12 @@ export default function Hero() {
                   zIndex: 4 - id,
                   position: "relative"
                 }}>
-                <img src={image.imageUrl} alt={`Brand ${image.id}`} 
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover"
-                }}
+                <img src={image.imageUrl} alt={`Brand ${image.id}`}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover"
+                  }}
                 />
 
               </div>
@@ -307,9 +317,9 @@ export default function Hero() {
       >
         {stats.map((s) => (
           <div key={s.label}>
-            
+
             <p
-            className="stats-bar"
+              className="stats-bar"
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: "42px",
