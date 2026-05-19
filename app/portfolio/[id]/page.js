@@ -3,7 +3,7 @@ import SmoothScrollProvider from "../../components/SmoothScrollProvider";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import ProjectDetailContent from "../../components/ProjectDetailContent";
-import { projects } from "../../../lib/data";
+import { projects } from "../../projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -33,4 +33,4 @@ export default async function ProjectPage({ params }) {
       <Footer />
     </SmoothScrollProvider>
   );
-}
+} 

@@ -211,70 +211,6 @@ export default function ProjectDetailContent({ project }) {
             The Approach
           </h2>
 
-          <div className="pdc-process" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "32px" }}>
-            {project.editingBreakdown.map((item, i) => (
-              <div
-                key={i}
-                style={{
-                  background: "#111",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                  borderRadius: "16px",
-                  padding: "32px",
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                {/* Ghost number */}
-                <span style={{
-                  position: "absolute",
-                  top: "-10px",
-                  right: "20px",
-                  fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: "96px",
-                  color: "rgba(255,255,255,0.03)",
-                  lineHeight: 1,
-                  userSelect: "none",
-                }}>
-                  0{i + 1}
-                </span>
-
-                {/* Step number badge */}
-                <div style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "50%",
-                  border: `1px solid ${accent}55`,
-                  color: accent,
-                  fontSize: "12px",
-                  fontWeight: 700,
-                  marginBottom: "20px",
-                }}>
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-
-                <h3 style={{
-                  fontSize: "16px",
-                  fontWeight: 600,
-                  letterSpacing: "0.04em",
-                  color: "#e8e8e8",
-                  marginBottom: "12px",
-                }}>
-                  {item.step}
-                </h3>
-                <p style={{
-                  fontSize: "14px",
-                  lineHeight: 1.7,
-                  color: "#666",
-                  margin: 0,
-                }}>
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -325,58 +261,8 @@ export default function ProjectDetailContent({ project }) {
             userSelect: "none",
           }}
         >
-          {/* After image (base layer) */}
-          <div style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `url(${project.beforeVsAfter.after})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }} />
-          <span style={{
-            position: "absolute",
-            top: "16px",
-            right: "16px",
-            padding: "5px 12px",
-            borderRadius: "6px",
-            background: "rgba(0,0,0,0.55)",
-            backdropFilter: "blur(8px)",
-            fontSize: "10px",
-            fontWeight: 700,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "#fff",
-          }}>
-            Final
-          </span>
-
-          {/* Before image (clipped) */}
-          <div style={{
-            position: "absolute",
-            inset: 0,
-            width: `${sliderPos}%`,
-            backgroundImage: `url(${project.beforeVsAfter.before})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            borderRight: `2px solid ${accent}`,
-          }}>
-            <span style={{
-              position: "absolute",
-              top: "16px",
-              left: "16px",
-              padding: "5px 12px",
-              borderRadius: "6px",
-              background: "rgba(0,0,0,0.55)",
-              backdropFilter: "blur(8px)",
-              fontSize: "10px",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#fff",
-            }}>
-              Raw / Log
-            </span>
-          </div>
+          
+        
 
           {/* Drag handle */}
           <div style={{

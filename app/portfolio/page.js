@@ -5,7 +5,7 @@ import Link from "next/link";
 import SmoothScrollProvider from "../components/SmoothScrollProvider";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { projects } from "../../lib/data";
+import { projects } from "../projects";
 
 const previewImages = {
   1: "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=80",
@@ -92,11 +92,7 @@ export default function PortfolioPage() {
               gap: "20px",
             }}>
               {paginatedProjects.map((project) => {
-                const img =
-                  project.previewImage ||
-                  previewImages[project.id] ||
-                  "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80";
-
+                const img = project.thumbnail;
                 const isHovered = hoveredCard === project.id;
 
                 return (
