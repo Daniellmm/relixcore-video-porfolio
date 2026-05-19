@@ -81,12 +81,23 @@
   position: relative;
   overflow: hidden;
 }
-
 .bentoItem video {
   object-fit: cover;
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* Grayscale images with hover */
+.bentoItem img {
+  filter: grayscale(100%);
+  transition: filter 0.4s ease;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.bentoItem img:hover {
+  filter: grayscale(0%);
 }
 
 /* Grid area assignments */

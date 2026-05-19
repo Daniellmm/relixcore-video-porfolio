@@ -118,7 +118,7 @@ export default function CTA() {
 
         <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
           <a
-            href="mailto:hello@relixcore.studio"
+            href="mailto:relixcore@gmail.com"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -145,7 +145,7 @@ export default function CTA() {
             GET A FREE QUOTE →
           </a>
           <a
-            href="mailto:hello@relixcore.studio"
+            href="mailto:relixcore@gmail.com"
             style={{
               display: "inline-flex",
               alignItems: "center",

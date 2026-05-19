@@ -27,16 +27,16 @@ const GALLERY_MEDIA = [
     label: "Dynamic visuals",
     type: "video",
   },
-  // {
-  //   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-  //   label: "Cinematic drive",
-  //   type: "video",
-  // },
-  // {
-  //   src: "https://media.w3.org/2010/05/bunny/trailer.mp4",
-  //   label: "Epic moment",
-  //   type: "video",
-  // },
+  {
+    src: "https://images.unsplash.com/photo-1501780392773-287d506245a5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW90aW9uJTIwZ3JhcGhpY3N8ZW58MHx8MHx8fDA%3D",
+    label: "Cinematic drive",
+    type: "image",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1683721003111-070bcc053d8b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jaWFsJTIwbWVkaWElMjBtYW5hZ2VtZW50fGVufDB8fDB8fHww",
+    label: "Epic moment",
+    type: "image",
+  },
    {
     src: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHBob3RvZ3JhcGh5fGVufDB8fDB8fHww",
     label: "Cinematic drive",
