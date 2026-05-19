@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger, Flip);
 // Replace these placeholder URLs with your own video files when ready
 const GALLERY_MEDIA = [
   // Video entries
- 
+
   {
     src: "/images/test.png",
     label: "On location shoot",
@@ -37,7 +37,7 @@ const GALLERY_MEDIA = [
     label: "Epic moment",
     type: "image",
   },
-   {
+  {
     src: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHBob3RvZ3JhcGh5fGVufDB8fDB8fHww",
     label: "Cinematic drive",
     type: "image",
@@ -89,6 +89,8 @@ export default function Showreel() {
           end: "+=100%",
           scrub: true,
           pin: galleryElement.parentNode,
+          anticipatePin: 1,   // smoother pinning
+          invalidateOnRefresh: true,
         },
       });
 

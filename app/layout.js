@@ -1,16 +1,20 @@
 import "./globals.css";
+import LenisProvider from "./components/LenisProvider";   // ← NEW import
 
 export const metadata = {
-  title: "RelixCore — Premium Video Editing for Creators & Agencies",
+  title: "RelixCore — Premium brand for Creators & Agencies",
   description:
-    "RelixCore is a B2B video editing team helping cinematographers, content creators, and agencies transform raw footage into cinematic masterpieces. Color grading, motion graphics, and post-production.",
-  keywords: "video editing, color grading, motion graphics, post-production, B2B, cinematography",
+    "RelixCore is a full‑service creative and digital agency helping brands, businesses, creators, and agencies build impactful digital experiences through web development, graphic design, videography, social media management, branding, and professional creative training.",
+  keywords:
+    "video editing, color grading, motion graphics, post-production, B2B, cinematography",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <LenisProvider>{children}</LenisProvider>
+      </body>
     </html>
   );
 }
