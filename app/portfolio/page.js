@@ -16,7 +16,7 @@ const previewImages = {
   6: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80",
 };
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 15;
 
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("All Categories");
