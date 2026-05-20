@@ -8,10 +8,7 @@ import styles from "./Showreel.module.css";
 
 gsap.registerPlugin(ScrollTrigger, Flip);
 
-// Replace these placeholder URLs with your own video files when ready
 const GALLERY_MEDIA = [
-  // Video entries
-
   {
     src: "/images/test.png",
     label: "On location shoot",
@@ -28,8 +25,8 @@ const GALLERY_MEDIA = [
     type: "video",
   },
   {
-    src: "https://images.unsplash.com/photo-1501780392773-287d506245a5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW90aW9uJTIwZ3JhcGhpY3N8ZW58MHx8MHx8fDA%3D",
-    label: "Cinematic drive",
+    src: "https://images.unsplash.com/photo-1614963326505-843868e1d83a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8dmlkZW8lMjBlZGl0aW5nfGVufDB8fDB8fHww",
+    label: "Creative capture",
     type: "image",
   },
   {
@@ -48,10 +45,11 @@ const GALLERY_MEDIA = [
     type: "image",
   },
   {
-    src: "https://images.unsplash.com/photo-1614963326505-843868e1d83a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8dmlkZW8lMjBlZGl0aW5nfGVufDB8fDB8fHww",
-    label: "Creative capture",
+    src: "https://images.unsplash.com/photo-1501780392773-287d506245a5?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW90aW9uJTIwZ3JhcGhpY3N8ZW58MHx8MHx8fDA%3D",
+    label: "Cinematic drive",
     type: "image",
   },
+  
 ];
 
 export default function Showreel() {

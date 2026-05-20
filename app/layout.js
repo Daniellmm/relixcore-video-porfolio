@@ -1,8 +1,10 @@
 import "./globals.css";
 import LenisProvider from "./components/LenisProvider";   // ← NEW import
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 export const metadata = {
-  title: "RelixCore — Premium brand for Creators & Agencies",
+  title: "RelixCore - Premium brand for Creators & Agencies",
   description:
     "RelixCore is a full‑service creative and digital agency helping brands, businesses, creators, and agencies build impactful digital experiences through web development, graphic design, videography, social media management, branding, and professional creative training.",
   keywords:
@@ -13,7 +15,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="antialiased">
+        <Navbar />
         <LenisProvider>{children}</LenisProvider>
+        <Footer />
       </body>
     </html>
   );

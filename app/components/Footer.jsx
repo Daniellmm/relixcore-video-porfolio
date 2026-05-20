@@ -7,7 +7,7 @@ const links = {
     { label: "Work", href: "#work" },
     { label: "Services", href: "#services" },
     { label: "Process", href: "#process" },
-    { label: "About", href: "#about" },
+    { label: "About", href: "/about" },
   ],
   social: [
     { label: "Instagram", href: "#" },
@@ -185,6 +185,16 @@ export default function Footer() {
           >
             Terms of Service
           </a>
+
+
+          <p className="pl-6 text-[12px] text-[#333]" style={{
+            transition: "color 0.2s ease",
+          }}
+          onMouseEnter={(e) => (e.target.style.color = "#666")}
+          onMouseLeave={(e) => (e.target.style.color = "#333")}
+          >
+            stock image were used for this website.
+          </p>
         </div>
       </div>
 

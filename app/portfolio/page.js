@@ -46,7 +46,7 @@ export default function PortfolioPage() {
 
   return (
     <SmoothScrollProvider>
-      <Navbar />
+      {/* <Navbar /> */}
 
       <main style={{ minHeight: "100vh", background: "#000", paddingTop: "160px", paddingBottom: "96px" }}>
 
