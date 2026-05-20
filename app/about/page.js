@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react'
 import DiagonalMarquee from '../components/MaqueenAuto'
 import SmoothScrollProvider from '../components/SmoothScrollProvider'
+import HorizontalGallery from '../components/HorizontalGallery'
 
 const AboutPage = () => {
   const blurTextRef = useRef(null)
@@ -41,10 +42,9 @@ const AboutPage = () => {
         .about-page {
           min-height: 100vh;
           background: #000;
-          color: #fff
+          color: #fff;
         }
 
-        /* ── Top Section ── */
         .about-top {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -53,7 +53,6 @@ const AboutPage = () => {
           align-items: start;
         }
 
-        /* Wordmark */
         .wordmark {
           font-family: 'Bebas Neue', sans-serif;
           font-size: clamp(48px, 8vw, 88px);
@@ -63,7 +62,6 @@ const AboutPage = () => {
           user-select: none;
         }
 
-        /* Right column */
         .about-content {
           display: flex;
           flex-direction: column;
@@ -106,7 +104,7 @@ const AboutPage = () => {
           left: 0;
           width: 0;
           height: 1px;
-          background: #0a0a0a;
+          background: #fff;
           transition: width 0.3s ease;
         }
 
@@ -114,11 +112,9 @@ const AboutPage = () => {
           width: 100%;
         }
 
-        /* ── Blurred Hero Text ── */
         .blur-section {
           width: 100%;
           overflow: hidden;
-          padding: 0 0 0px;
           position: relative;
           height: 340px;
           display: flex;
@@ -141,7 +137,28 @@ const AboutPage = () => {
           padding: 0 32px;
         }
 
-        /* ── Responsive ── */
+        .gallery-label {
+          padding: 48px 48px 16px;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .gallery-label span {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: #444;
+        }
+
+        .gallery-label-line {
+          flex: 1;
+          height: 1px;
+          background: #1a1a1a;
+        }
+
         @media (max-width: 768px) {
           .about-top {
             grid-template-columns: 1fr;
@@ -157,15 +174,15 @@ const AboutPage = () => {
             font-size: clamp(100px, 15vw, 160px);
             filter: blur(7px);
           }
+
+          .gallery-label {
+            padding: 32px 24px 12px;
+          }
         }
       `}</style>
 
-        {/* Top two-column layout */}
         <section className="about-top">
-          {/* Left: Wordmark */}
           <div className="wordmark">RELIXCORE</div>
-
-          {/* Right: Content */}
           <div className="about-content">
             <h1 className="about-headline">
               We are a creative design agency focused on brand. We offer professional design
@@ -185,20 +202,25 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* Blurred large wordmark at bottom */}
         <section className="blur-section">
           <div className="blur-text" ref={blurTextRef}>
             RELIXCORE
           </div>
         </section>
 
-        <section className='overflow-hidden'>
+        <section className="overflow-hidden">
           <DiagonalMarquee />
         </section>
 
+        {/* Horizontal scroll gallery */}
+        <div className="gallery-label">
+          <span>Meet the Team</span>
+          <div className="gallery-label-line" />
+        </div>
         <section>
-          
+          <HorizontalGallery />
         </section>
+
       </main>
     </SmoothScrollProvider>
   )

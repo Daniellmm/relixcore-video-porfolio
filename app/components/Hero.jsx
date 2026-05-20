@@ -48,19 +48,19 @@ export default function Hero() {
   const brandImages = [
     {
       id: 1,
-      imageUrl: "/images/3.png"
+      imageUrl: "/images/img1.jpg"
     },
     {
       id: 2,
-      imageUrl: "/images/4.png"
+      imageUrl: "/images/img2.jpg"
     },
     {
       id: 3,
-      imageUrl: "/images/5.png"
+      imageUrl: "/images/img3.jpg"
     },
     {
       id: 4,
-      imageUrl: "/images/6.png"
+      imageUrl: "/images/img5.jpg"
     },
 
   ]
@@ -202,29 +202,32 @@ export default function Hero() {
           {/* Avatar stack */}
           <div style={{ display: "flex", alignItems: "center", gap: "0" }}>
 
-            {brandImages.map((image, id) => (
-              <div
-                key={image.id}
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "100%",
-                  marginLeft: id === 0 ? 0 : "-10px",
-                  display: "flex",
-                  alignItems: "center",
-                  zIndex: 4 - id,
-                  position: "relative"
-                }}>
-                <img src={image.imageUrl} alt={`Brand ${image.id}`}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover"
-                  }}
-                />
+            {/* {brandImages.map((image, id) => (
+              // <div
+              //   key={image.id}
+              //   style={{
+              //     width: "56px",
+              //     height: "56px",
+              //     borderRadius: "100%",
+              //     gap: "5px",
+              //     //  marginLeft: id === 0 ? 0 : "-10px",
+              //     display: "flex",
+              //     alignItems: "center",
+              //     justifyContent: "center",
+              //     // zIndex: 4 - id,
+              //     position: "relative"
+              //   }}>
+              //   <img src={image.imageUrl} alt={`Brand ${image.id}`}
+              //     style={{
+              //       width: "100%",
+              //       height: "100%",
+              //       objectFit: "cover",
+              //       // borderRadius: "100%"
+              //     }}
+              //   />
 
-              </div>
-            ))}
+              // </div>
+            ))} */}
 
           </div>
 

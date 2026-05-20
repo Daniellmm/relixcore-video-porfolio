@@ -160,3 +160,58 @@ export const projects = [
   },
 
 ]; 
+
+
+export const teamMembers = [
+  {
+    id: 1,
+    name: "Team Member 1",
+    role: "Team Member 1",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297554/IMG_2641_njt6vl.jpg",
+  },
+  {
+    id: 2,
+    name: "Team Member 2",
+    role: "Team Member 2",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297562/IMG_2754_rkhqhg.jpg",
+  },
+  {
+    id: 3,
+    name: "Team Member 3",
+    role: "Team Member 3",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
+
+  },
+  {
+    id: 4,
+    name: "Team Member 4",
+    role: "Team Member 4",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
+
+  },
+  {
+    id: 5,
+    name: "Team Member 5",
+    role: "Team Member 5",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
+
+  },
+  {
+    id: 6,
+    name: "Team Member 6",
+    role: "Team Member 6",
+    src: "https://assets.codepen.io/16327/portrait-image-3.jpg",
+  },
+  {
+    id: 7,
+    name: "Team Member 7",
+    role: "Team Member 7",
+    src: "https://assets.codepen.io/16327/portrait-image-1.jpg",
+  },
+  {
+    id: 8,
+    name: "Team Member 8",
+    role: "Team Member 8",
+    src: "https://assets.codepen.io/16327/portrait-image-2.jpg",
+  },
+]
