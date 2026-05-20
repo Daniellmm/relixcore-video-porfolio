@@ -1,7 +1,8 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
-// import SmoothScrollProvider from '../components/SmoothScrollProvider'
+import DiagonalMarquee from '../components/MaqueenAuto'
+import SmoothScrollProvider from '../components/SmoothScrollProvider'
 
 const AboutPage = () => {
   const blurTextRef = useRef(null)
@@ -19,9 +20,9 @@ const AboutPage = () => {
   }, [])
 
   return (
-    // <SmoothScrollProvider>
-    <main className="about-page">
-      <style>{`
+    <SmoothScrollProvider>
+      <main className="about-page">
+        <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
 
         * {
@@ -159,39 +160,43 @@ const AboutPage = () => {
         }
       `}</style>
 
-      {/* Top two-column layout */}
-      <section className="about-top">
-        {/* Left: Wordmark */}
-        <div className="wordmark">RELIXCORE</div>
+        {/* Top two-column layout */}
+        <section className="about-top">
+          {/* Left: Wordmark */}
+          <div className="wordmark">RELIXCORE</div>
 
-        {/* Right: Content */}
-        <div className="about-content">
-          <h1 className="about-headline">
-            We are a creative design agency focused on brand. We offer professional design
-            services to deliver value for clients.
-          </h1>
-          <p className="about-body">
-            Our business includes design services across brand, logo, packaging, publication,
-            digital, motion, presentation, and more. We blend art, business, culture, and technology
-            to empower brands to transform. We believe true creativity begins by questioning the
-            boundary. Beyond boundaries is our philosophy in action. Breaking the boundaries of art,
-            business, culture and technology, and redefining the possibilities of design where
-            rational logic meets intuitive empathy.
-          </p>
-          <a href="mailto:relixcore@gmail.com" className="about-email">
-            relixcore@gmail.com
-          </a>
-        </div>
-      </section>
+          {/* Right: Content */}
+          <div className="about-content">
+            <h1 className="about-headline">
+              We are a creative design agency focused on brand. We offer professional design
+              services to deliver value for clients.
+            </h1>
+            <p className="about-body">
+              Our business includes design services across brand, logo, packaging, publication,
+              digital, motion, presentation, and more. We blend art, business, culture, and technology
+              to empower brands to transform. We believe true creativity begins by questioning the
+              boundary. Beyond boundaries is our philosophy in action. Breaking the boundaries of art,
+              business, culture and technology, and redefining the possibilities of design where
+              rational logic meets intuitive empathy.
+            </p>
+            <a href="mailto:relixcore@gmail.com" className="about-email">
+              relixcore@gmail.com
+            </a>
+          </div>
+        </section>
 
-      {/* Blurred large wordmark at bottom */}
-      <section className="blur-section">
-        <div className="blur-text" ref={blurTextRef}>
-          RELIXCORE
-        </div>
-      </section>
-    </main>
-    // </SmoothScrollProvider>
+        {/* Blurred large wordmark at bottom */}
+        <section className="blur-section">
+          <div className="blur-text" ref={blurTextRef}>
+            RELIXCORE
+          </div>
+        </section>
+
+        <section className='overflow-hidden'>
+          <DiagonalMarquee />
+        </section>
+      </main>
+    </SmoothScrollProvider>
   )
 }
 

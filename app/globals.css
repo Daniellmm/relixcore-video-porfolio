@@ -108,3 +108,36 @@ html.lenis body {
     padding: 10px 0;
   }
 }
+
+
+
+@keyframes marquee2 {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+@keyframes marquee {
+  0% {
+    right: 0;
+  }
+
+  100% {
+    right: -100%;
+  }
+}
+
+@keyframes marquee-sec {
+  0% {
+    left: 0;
+  }
+
+  100% {
+    left: -100%;
+  }
+}
