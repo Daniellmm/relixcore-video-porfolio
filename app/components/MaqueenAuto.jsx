@@ -4,11 +4,12 @@ export default function DiagonalMarquee() {
    
     const items = [
         "DESIGN STUDIO",
+        "VIDEO EDITING",
         "WEB AGENCY",
-        "SEO AGENCY",
         "BRANDING",
+        "PHOTOGRAPHY",
         "UI/UX DESIGN",
-        "SEO AGENCY",
+        "VIDEO EDITING",
         "BRANDING",
         "UI/UX DESIGN",
     ];
@@ -16,7 +17,7 @@ export default function DiagonalMarquee() {
     return (
         <div className="overflow-hidden w-[100dvw] space-y-5 relative h-[270px] mix-blend-normal">
             <div
-                className="marquee absolute whitespace-nowrap flex gap-20 text-3xl font-bold text-black px-10 py-10 bg-orange-100"
+                className="marquee absolute whitespace-nowrap h-[100px] items-center flex gap-20 text-3xl font-bold text-black px-10 py-10 bg-orange-100"
                 style={{
                     // transform: "rotate(-4deg)",
                     // top: "30%",
@@ -33,7 +34,7 @@ export default function DiagonalMarquee() {
             </div>
 
             <div
-                className="marquee-sec absolute whitespace-nowrap flex gap-20 text-3xl font-bold text-black px-10 py-10 bg-white"
+                className="marquee-sec absolute whitespace-nowrap h-[100px] items-center flex gap-20 text-3xl font-bold text-black px-10 py-10 bg-white"
                 style={{
                     // transform: "rotate(3deg)",
                     top: "50%",

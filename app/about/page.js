@@ -195,6 +195,10 @@ const AboutPage = () => {
         <section className='overflow-hidden'>
           <DiagonalMarquee />
         </section>
+
+        <section>
+          
+        </section>
       </main>
     </SmoothScrollProvider>
   )
