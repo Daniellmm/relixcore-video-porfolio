@@ -159,7 +159,7 @@ export const projects = [
 
   },
 
-]; 
+];
 
 
 export const teamMembers = [
@@ -215,13 +215,15 @@ export const teamMembers = [
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
   },
 
-  {id:9,
+  {
+    id: 9,
     name: "Team Member 9",
     role: "Team Member 9",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
   },
 
-  {id:10,
+  {
+    id: 10,
     name: "Team Member 10",
     role: "Team Member 10",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
@@ -270,5 +272,5 @@ export const GALLERY_MEDIA = [
     label: "Video Editin",
     type: "image",
   },
-  
+
 ];
