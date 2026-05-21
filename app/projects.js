@@ -167,51 +167,63 @@ export const teamMembers = [
     id: 1,
     name: "Team Member 1",
     role: "Team Member 1",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297554/IMG_2641_njt6vl.jpg",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338938/boss_xuzfwp.jpg",
   },
   {
     id: 2,
     name: "Team Member 2",
     role: "Team Member 2",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297562/IMG_2754_rkhqhg.jpg",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338941/Alex_l9jq5y.jpg",
   },
   {
     id: 3,
     name: "Team Member 3",
     role: "Team Member 3",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779339137/IMG_2641_njt6vl.jpg",
 
   },
   {
     id: 4,
     name: "Team Member 4",
     role: "Team Member 4",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Rashfordd_hrgmsl.jpg",
 
   },
   {
     id: 5,
     name: "Team Member 5",
     role: "Team Member 5",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779339155/IMG_2754_rkhqhg.jpg",
 
   },
   {
     id: 6,
     name: "Team Member 6",
     role: "Team Member 6",
-    src: "https://assets.codepen.io/16327/portrait-image-3.jpg",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Pelumi_uj2yzl.jpg",
   },
   {
     id: 7,
     name: "Team Member 7",
     role: "Team Member 7",
-    src: "https://assets.codepen.io/16327/portrait-image-1.jpg",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/daniel_2_ecrn5x.jpg",
   },
   {
     id: 8,
     name: "Team Member 8",
     role: "Team Member 8",
-    src: "https://assets.codepen.io/16327/portrait-image-2.jpg",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
+  },
+
+  {id:9,
+    name: "Team Member 9",
+    role: "Team Member 9",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
+  },
+
+  {id:10,
+    name: "Team Member 10",
+    role: "Team Member 10",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
   },
 ]
