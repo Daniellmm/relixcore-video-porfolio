@@ -20,11 +20,7 @@ export default async function ProjectPage({ params }) {
 
   return (
     <SmoothScrollProvider>
-      
-      {/* 
-        We separate out the Client Component that handles the GSAP scroll 
-        animations to keep this page component as a Server Component.
-      */}
+    
       <ProjectDetailContent project={project} />
 
     </SmoothScrollProvider>

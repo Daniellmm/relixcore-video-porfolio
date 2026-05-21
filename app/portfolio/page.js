@@ -6,6 +6,7 @@ import SmoothScrollProvider from "../components/SmoothScrollProvider";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { projects } from "../projects";
+import CTA from "../components/CTA";
 
 const ITEMS_PER_PAGE = 15;
 
@@ -37,7 +38,6 @@ export default function PortfolioPage() {
 
   return (
     <SmoothScrollProvider>
-      {/* <Navbar /> */}
 
       <main style={{ minHeight: "100vh", background: "#000", paddingTop: "160px", paddingBottom: "96px" }}>
 
@@ -231,6 +231,10 @@ export default function PortfolioPage() {
             </div>
           )}
         </div>
+
+        <section>
+          <CTA />
+        </section>
       </main>
 
       {/* Responsive grid: 2-col on tablet, 1-col on mobile */}
@@ -243,7 +247,7 @@ export default function PortfolioPage() {
         }
       `}</style>
 
-      <Footer />
+     
     </SmoothScrollProvider>
   );
 }

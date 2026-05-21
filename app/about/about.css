@@ -319,7 +319,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-right: 0;
+  padding-left: 30px;
 }
 
 .why-choose-title {

@@ -6,6 +6,7 @@ import SmoothScrollProvider from '../components/SmoothScrollProvider'
 import HorizontalGallery from '../components/HorizontalGallery';
 import { BRANDLOGOS } from '../projects';
 import './about.css';
+import CTA from '../components/CTA';
 
 const AboutPage = () => {
   const blurTextRef = useRef(null)
@@ -111,6 +112,10 @@ const AboutPage = () => {
               </p>
             </div>
           </div>
+        </section>
+
+        <section>
+          <CTA />
         </section>
 
       </main>

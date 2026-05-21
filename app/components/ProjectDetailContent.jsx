@@ -3,11 +3,15 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { projects } from "../projects";
+import CTA from "./CTA";
 
 export default function ProjectDetailContent({ project }) {
-  const currentIndex = projects.findIndex(p => p.id === project.id);
+  const currentIndex = projects.findIndex((p) => p.id === project.id);
   const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
-  const nextProject = (currentIndex >= 0 && currentIndex < projects.length - 1) ? projects[currentIndex + 1] : null;
+  const nextProject =
+    currentIndex >= 0 && currentIndex < projects.length - 1
+      ? projects[currentIndex + 1]
+      : null;
   const [sliderPos, setSliderPos] = useState(50);
   const sliderRef = useRef(null);
   const isDragging = useRef(false);
@@ -22,17 +26,27 @@ export default function ProjectDetailContent({ project }) {
   const handleTouchMove = (e) => {
     if (!isDragging.current || !sliderRef.current) return;
     const rect = sliderRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(e.touches[0].clientX - rect.left, rect.width));
+    const x = Math.max(
+      0,
+      Math.min(e.touches[0].clientX - rect.left, rect.width),
+    );
     setSliderPos((x / rect.width) * 100);
   };
 
   const accent = project.accent || "#ff0000";
 
   return (
-    <div style={{ background: "#080808", minHeight: "100vh", color: "#e8e8e8" }}>
-
+    <div
+      style={{ background: "#080808", minHeight: "100vh", color: "#e8e8e8" }}
+    >
       {/* ── Back nav ── */}
-      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "108px 40px 0" }}>
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          padding: "108px 40px 0",
+        }}
+      >
         <Link
           href="/portfolio"
           style={{
@@ -55,57 +69,118 @@ export default function ProjectDetailContent({ project }) {
       </div>
 
       {/* ── Hero header ── */}
-      <header style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 40px 0" }}>
+      <header
+        style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 40px 0" }}
+      >
         {/* Category pill */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
-          <span style={{
-            display: "inline-block",
-            padding: "5px 14px",
-            borderRadius: "100px",
-            border: `1px solid ${accent}44`,
-            fontSize: "10px",
-            fontWeight: 700,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            color: accent,
-          }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+            marginBottom: "20px",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-block",
+              padding: "5px 14px",
+              borderRadius: "100px",
+              border: `1px solid ${accent}44`,
+              fontSize: "10px",
+              fontWeight: 700,
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: accent,
+            }}
+          >
             {project.category}
           </span>
         </div>
 
         {/* Title + meta row */}
-        <div className="pdc-hero-row" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "24px" }}>
-          <h1 style={{
-            fontFamily: "'Bebas Neue', sans-serif",
-            fontSize: "clamp(56px, 5vw, 110px)",
-            letterSpacing: "0.04em",
-            lineHeight: 0.92,
-            color: "#f0f0f0",
-            margin: 0,
-          }}>
+        <div
+          className="pdc-hero-row"
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "24px",
+          }}
+        >
+          <h1
+            style={{
+              fontFamily: "'Bebas Neue', sans-serif",
+              fontSize: "clamp(56px, 5vw, 110px)",
+              letterSpacing: "0.04em",
+              lineHeight: 0.92,
+              color: "#f0f0f0",
+              margin: 0,
+            }}
+          >
             {project.title}
           </h1>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px", paddingBottom: "8px" }}>
-            <p style={{ margin: 0, fontSize: "11px", fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#444" }}>Client</p>
-            <p style={{ margin: 0, fontSize: "18px", fontWeight: 500, color: "#c0c0c0" }}>{project.client}</p>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              gap: "4px",
+              paddingBottom: "8px",
+            }}
+          >
+            <p
+              style={{
+                margin: 0,
+                fontSize: "11px",
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#444",
+              }}
+            >
+              Client
+            </p>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "18px",
+                fontWeight: 500,
+                color: "#c0c0c0",
+              }}
+            >
+              {project.client}
+            </p>
           </div>
         </div>
 
         {/* Divider */}
-        <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.07)", margin: "32px 0 0" }} />
+        <div
+          style={{
+            width: "100%",
+            height: "1px",
+            background: "rgba(255,255,255,0.07)",
+            margin: "32px 0 0",
+          }}
+        />
       </header>
 
       {/* ── Video Player ── */}
-      <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 40px 0" }}>
-        <div style={{
-          position: "relative",
-          width: "100%",
-          paddingTop: "56.25%", /* 16:9 */
-          borderRadius: "16px",
-          overflow: "hidden",
-          background: "#0e0e0e",
-          border: "1px solid rgba(255,255,255,0.06)",
-        }}>
+      <div
+        style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 40px 0" }}
+      >
+        <div
+          style={{
+            position: "relative",
+            width: "100%",
+            paddingTop: "56.25%" /* 16:9 */,
+            borderRadius: "16px",
+            overflow: "hidden",
+            background: "#0e0e0e",
+            border: "1px solid rgba(255,255,255,0.06)",
+          }}
+        >
           <iframe
             src={`${project.src}?autoplay=0&rel=0&modestbranding=1`}
             title={project.title}
@@ -124,66 +199,97 @@ export default function ProjectDetailContent({ project }) {
       </div>
 
       {/* ── Description + meta ── */}
-      <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "72px 40px" }}>
-        <div className="pdc-overview" style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: "80px", alignItems: "start" }}>
-
+      <section
+        style={{ maxWidth: "1200px", margin: "0 auto", padding: "72px 40px" }}
+      >
+        <div
+          className="pdc-overview"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 320px",
+            gap: "80px",
+            alignItems: "start",
+          }}
+        >
           {/* Left: description  */}
           <div>
-            <p style={{
-              fontSize: "11px",
-              fontWeight: 700,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: accent,
-              marginBottom: "20px",
-            }}>
+            <p
+              style={{
+                fontSize: "11px",
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: accent,
+                marginBottom: "20px",
+              }}
+            >
               About this project
             </p>
-            <p style={{
-              fontSize: "18px",
-              lineHeight: 1.75,
-              color: "#888",
-              fontWeight: 300,
-              margin: 0,
-            }}>
+            <p
+              style={{
+                fontSize: "18px",
+                lineHeight: 1.75,
+                color: "#888",
+                fontWeight: 300,
+                margin: 0,
+              }}
+            >
               {project.description}
             </p>
           </div>
 
           {/* Right: meta card */}
-          <div style={{
-            background: "#0e0e0e",
-            border: "1px solid rgba(255,255,255,0.06)",
-            borderRadius: "16px",
-            padding: "32px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "28px",
-          }}>
+          <div
+            style={{
+              background: "#0e0e0e",
+              border: "1px solid rgba(255,255,255,0.06)",
+              borderRadius: "16px",
+              padding: "32px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "28px",
+            }}
+          >
             <MetaItem label="Client" value={project.client} />
             <MetaItem label="Category" value={project.category} />
             <div>
-              <p style={{
-                margin: "0 0 4px",
-                fontSize: "10px",
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: "#444",
-              }}>Tags</p>
+              <p
+                style={{
+                  margin: "0 0 4px",
+                  fontSize: "10px",
+                  fontWeight: 700,
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: "#444",
+                }}
+              >
+                Tags
+              </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                {project.tags && project.tags.map((tag, i) => (
-                  <span key={i} style={{
-                    border: `1px solid ${accent}`,
-                    color: "#fff",
-                    padding: "4px 8px",
-                    borderRadius: "8px",
-                    fontSize: "12px",
-                  }}>{tag}</span>
-                ))}
+                {project.tags &&
+                  project.tags.map((tag, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        border: `1px solid ${accent}`,
+                        color: "#fff",
+                        padding: "4px 8px",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
               </div>
             </div>
-            <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.06)" }} />
+            <div
+              style={{
+                width: "100%",
+                height: "1px",
+                background: "rgba(255,255,255,0.06)",
+              }}
+            />
             {project.fullVideoUrl ? (
               <a
                 href={project.fullVideoUrl}
@@ -357,24 +463,33 @@ export default function ProjectDetailContent({ project }) {
         }
       `}</style>
 
-            {/* Navigation Buttons */}
-      <div style={{ display: "flex", justifyContent: "center", gap: "24px", marginTop: "48px" }}>
+      {/* Navigation Buttons */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "24px",
+          marginTop: "48px",
+        }}
+      >
         {prevProject ? (
-          <Link href={`/portfolio/${prevProject.id}`} style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "12px 24px",
-            borderRadius: "100px",
-            border: `1px solid ${accent}`,
-            color: "#fff",
-            fontSize: "12px",
-            fontWeight: 700,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            textDecoration: "none",
-            transition: "opacity 0.2s",
-          }}
+          <Link
+            href={`/portfolio/${prevProject.id}`}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "12px 24px",
+              borderRadius: "100px",
+              border: `1px solid ${accent}`,
+              color: "#fff",
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+              transition: "opacity 0.2s",
+            }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.82")}
             onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
           >
@@ -402,21 +517,23 @@ export default function ProjectDetailContent({ project }) {
           </span>
         )}
         {nextProject ? (
-          <Link href={`/portfolio/${nextProject.id}`} style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "12px 24px",
-            borderRadius: "100px",
-            border: `1px solid ${accent}`,
-            color: "#fff",
-            fontSize: "12px",
-            fontWeight: 700,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            textDecoration: "none",
-            transition: "opacity 0.2s",
-          }}
+          <Link
+            href={`/portfolio/${nextProject.id}`}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "12px 24px",
+              borderRadius: "100px",
+              border: `1px solid ${accent}`,
+              color: "#fff",
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+              transition: "opacity 0.2s",
+            }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.82")}
             onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
           >
@@ -445,27 +562,27 @@ export default function ProjectDetailContent({ project }) {
         )}
       </div>
 
-
-
-
-
       {/* ── Back to portfolio CTA ── */}
-      <section style={{
-        borderTop: "1px solid rgba(255,255,255,0.05)",
-        padding: "80px 40px",
-        textAlign: "center",
-      }}>
-        <p style={{
-          fontSize: "11px",
-          fontWeight: 700,
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          color: "#444",
-          marginBottom: "20px",
-        }}>
+      <section
+        style={{
+          borderTop: "1px solid rgba(255,255,255,0.05)",
+          padding: "80px 40px",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            fontSize: "11px",
+            fontWeight: 700,
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            color: "#444",
+            marginBottom: "20px",
+          }}
+        >
           Continue Exploring
         </p>
-        <Link
+        {/* <Link
           href="/portfolio"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
@@ -479,9 +596,9 @@ export default function ProjectDetailContent({ project }) {
           onMouseLeave={(e) => (e.currentTarget.style.color = "#f0f0f0")}
         >
           Back to Portfolio
-        </Link>
+        </Link> */}
+          <CTA />
       </section>
-
     </div>
   );
 }
@@ -489,22 +606,26 @@ export default function ProjectDetailContent({ project }) {
 function MetaItem({ label, value }) {
   return (
     <div>
-      <p style={{
-        margin: "0 0 4px",
-        fontSize: "10px",
-        fontWeight: 700,
-        letterSpacing: "0.16em",
-        textTransform: "uppercase",
-        color: "#444",
-      }}>
+      <p
+        style={{
+          margin: "0 0 4px",
+          fontSize: "10px",
+          fontWeight: 700,
+          letterSpacing: "0.16em",
+          textTransform: "uppercase",
+          color: "#444",
+        }}
+      >
         {label}
       </p>
-      <p style={{
-        margin: 0,
-        fontSize: "16px",
-        fontWeight: 500,
-        color: "#c0c0c0",
-      }}>
+      <p
+        style={{
+          margin: 0,
+          fontSize: "16px",
+          fontWeight: 500,
+          color: "#c0c0c0",
+        }}
+      >
         {value}
       </p>
     </div>
