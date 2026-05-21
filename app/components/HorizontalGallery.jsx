@@ -67,26 +67,60 @@ const HorizontalGallery = () => {
           align-items: center;
         }
 
-        .project-wrap {
+        .card-wrap {
           width: 33vw;
-          padding: 2rem;
+          padding: 1rem;
           box-sizing: content-box;
           flex-shrink: 0;
         }
 
-        .project-wrap img {
+        .card {
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(8px);
+          border-radius: 12px;
+          overflow: hidden;
+          transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+          transform: scale(1.04);
+          box-shadow: 0 8px 24px rgba(255,255,255,0.2);
+        }
+
+        .card img {
           width: 100%;
           aspect-ratio: 1 / 1;
           object-fit: cover;
           display: block;
-          /* subtle border for dark theme */
-          outline: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .card-info {
+          padding: 1rem;
+         
+        }
+
+        .card-info h3 {
+          margin: 0;
+          font-family: 'Bebas Neue', sans-serif;
+          font-size: clamp(24px,4vw,36px);
+          color: #fff;
+        }
+
+        .card-info .role {
+          font-size: 14px;
+          opacity: 0.8;
+        }
+
+        .card-info .desc {
+          font-size: 13px;
+          margin-top: 0.5rem;
+          opacity: 0.7;
         }
 
         @media (max-width: 768px) {
-          .project-wrap {
-            width: 100vw;
-            padding: 1rem;
+          .card-wrap {
+            width: 95vw;
+            // padding: 1rem;
           }
         }
       `}</style>
@@ -94,8 +128,15 @@ const HorizontalGallery = () => {
       <div className="horiz-gallery-wrapper" ref={wrapperRef}>
         <div className="horiz-gallery-strip" ref={stripRef}>
           {teamMembers.map((teamMember, i) => (
-            <div className="project-wrap" key={i}>
-              <img src={teamMember.src} alt={`Project ${i + 1}`} />
+            <div className="card-wrap" key={i}>
+              <div className="card">
+                <img src={teamMember.src} alt={teamMember.name} />
+                <div className="card-info">
+                  <h3>{teamMember.name}</h3>
+                  <p className="role text-[#999]">{teamMember.role}</p>
+                  <p className="desc text-[#777]">{teamMember.desc}</p>
+                </div>
+              </div>
             </div>
           ))}
         </div>

@@ -27,7 +27,6 @@ export default function Showreel() {
     galleryElement.classList.remove("bento--final");
 
     flipCtxRef.current = gsap.context(() => {
-      // Temporarily add the final class to capture the final state
       galleryElement.classList.add("bento--final");
       const flipState = Flip.getState(galleryItems);
       galleryElement.classList.remove("bento--final");

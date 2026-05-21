@@ -165,67 +165,77 @@ export const projects = [
 export const teamMembers = [
   {
     id: 1,
-    name: "Team Member 1",
-    role: "Team Member 1",
+    name: "Peter",
+    role: "CEO",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338938/boss_xuzfwp.jpg",
   },
   {
     id: 2,
-    name: "Team Member 2",
-    role: "Team Member 2",
+    name: "Alexander",
+    role: "COO",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338941/Alex_l9jq5y.jpg",
   },
   {
     id: 3,
-    name: "Team Member 3",
-    role: "Team Member 3",
+    name: "Kolade",
+    role: "CTO",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779339137/IMG_2641_njt6vl.jpg",
 
   },
   {
     id: 4,
-    name: "Team Member 4",
-    role: "Team Member 4",
+    name: "Rasheed",
+    role: "Graphic Designer",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Rashfordd_hrgmsl.jpg",
 
   },
   {
     id: 5,
-    name: "Team Member 5",
-    role: "Team Member 5",
+    name: "Mishe",
+    role: "UI&UX Designer",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779339155/IMG_2754_rkhqhg.jpg",
 
   },
   {
     id: 6,
-    name: "Team Member 6",
-    role: "Team Member 6",
+    name: "Pelumi",
+    role: "3D Artist",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Pelumi_uj2yzl.jpg",
   },
   {
     id: 7,
-    name: "Team Member 7",
-    role: "Team Member 7",
+    name: "Daniel",
+    role: "Fullstack Developer",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/daniel_2_ecrn5x.jpg",
   },
   {
     id: 8,
-    name: "Team Member 8",
-    role: "Team Member 8",
+    name: "Taiwo",
+    role: "Video Editor",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
   },
 
   {
     id: 9,
-    name: "Team Member 9",
-    role: "Team Member 9",
+    name: "Quadiri",
+    role: "Video Editor",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
   },
 
   {
     id: 10,
-    name: "Team Member 10",
-    role: "Team Member 10",
+    name: "Samad",
+    role: "3D Artist",
+    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
   },
 ];
@@ -273,4 +283,14 @@ export const GALLERY_MEDIA = [
     type: "image",
   },
 
+];
+
+export const BRANDLOGOS = [
+  { id: 1, src: "/images/img1.jpg" },
+  { id: 2, src: "/images/img2.jpg" },
+  { id: 3, src: "/images/img3.jpg" },
+  { id: 4, src: "/images/img6.jpg" },
+  { id: 5, src: "/images/img5.jpg" },
+  { id: 6, src: "/images/img4.jpg" },
+  { id: 7, src: "/images/img7.jpg" },
 ];

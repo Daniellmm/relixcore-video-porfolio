@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
 import SmoothScrollProvider from "../../components/SmoothScrollProvider";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
 import ProjectDetailContent from "../../components/ProjectDetailContent";
 import { projects } from "../../projects";
 
@@ -22,7 +20,6 @@ export default async function ProjectPage({ params }) {
 
   return (
     <SmoothScrollProvider>
-      <Navbar />
       
       {/* 
         We separate out the Client Component that handles the GSAP scroll 
@@ -30,7 +27,6 @@ export default async function ProjectPage({ params }) {
       */}
       <ProjectDetailContent project={project} />
 
-      <Footer />
     </SmoothScrollProvider>
   );
 } 

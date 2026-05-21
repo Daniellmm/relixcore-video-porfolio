@@ -3,7 +3,9 @@
 import React, { useEffect, useRef } from 'react'
 import DiagonalMarquee from '../components/MaqueenAuto'
 import SmoothScrollProvider from '../components/SmoothScrollProvider'
-import HorizontalGallery from '../components/HorizontalGallery'
+import HorizontalGallery from '../components/HorizontalGallery';
+import { BRANDLOGOS } from '../projects';
+import './about.css';
 
 const AboutPage = () => {
   const blurTextRef = useRef(null)
@@ -23,164 +25,7 @@ const AboutPage = () => {
   return (
     <SmoothScrollProvider>
       <main className="about-page">
-        <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
-
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-
-        body {
-          background: #000;
-          color: #fff;
-          font-family: 'DM Sans', sans-serif;
-          overflow-x: hidden;
-        }
-
-        .about-page {
-          min-height: 100vh;
-          background: #000;
-          color: #fff;
-        }
-
-        .about-top {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          padding: 106px 48px 80px;
-          gap: 40px;
-          align-items: start;
-        }
-
-        .wordmark {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: clamp(48px, 8vw, 88px);
-          letter-spacing: -0.02em;
-          line-height: 1;
-          color: #fff;
-          user-select: none;
-        }
-
-        .about-content {
-          display: flex;
-          flex-direction: column;
-          gap: 28px;
-          padding-top: 8px;
-        }
-
-        .about-headline {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: clamp(28px, 3.6vw, 46px);
-          line-height: 1.08;
-          letter-spacing: -0.01em;
-          color: #fff;
-          font-weight: 400;
-        }
-
-        .about-body {
-          font-size: 15px;
-          line-height: 1.7;
-          color: #555;
-          font-weight: 300;
-          max-width: 580px;
-        }
-
-        .about-email {
-          font-size: 16px;
-          font-weight: 500;
-          color: #555;
-          text-decoration: none;
-          letter-spacing: -0.01em;
-          padding-top: 4px;
-          display: inline-block;
-          position: relative;
-        }
-
-        .about-email::after {
-          content: '';
-          position: absolute;
-          bottom: -2px;
-          left: 0;
-          width: 0;
-          height: 1px;
-          background: #fff;
-          transition: width 0.3s ease;
-        }
-
-        .about-email:hover::after {
-          width: 100%;
-        }
-
-        .blur-section {
-          width: 100%;
-          overflow: hidden;
-          position: relative;
-          height: 340px;
-          display: flex;
-          align-items: center;
-        }
-
-        .blur-text {
-          font-family: 'Bebas Neue', sans-serif;
-          font-size: clamp(160px, 25vw, 300px);
-          line-height: 0.85;
-          letter-spacing: -0.02em;
-          color: #fff;
-          white-space: nowrap;
-          width: 100%;
-          text-align: center;
-          filter: blur(10px);
-          user-select: none;
-          will-change: filter;
-          transition: filter 0.1s linear;
-          padding: 0 32px;
-        }
-
-        .gallery-label {
-          padding: 48px 48px 16px;
-          display: flex;
-          align-items: center;
-          gap: 16px;
-        }
-
-        .gallery-label span {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #444;
-        }
-
-        .gallery-label-line {
-          flex: 1;
-          height: 1px;
-          background: #1a1a1a;
-        }
-
-        @media (max-width: 768px) {
-          .about-top {
-            grid-template-columns: 1fr;
-            padding: 132px 24px 48px;
-            gap: 32px;
-          }
-
-          .blur-section {
-            height: 220px;
-          }
-
-          .blur-text {
-            font-size: clamp(100px, 15vw, 160px);
-            filter: blur(7px);
-          }
-
-          .gallery-label {
-            padding: 32px 24px 12px;
-          }
-        }
-      `}</style>
-
+        
         <section className="about-top">
           <div className="wordmark">RELIXCORE</div>
           <div className="about-content">
@@ -212,13 +57,22 @@ const AboutPage = () => {
           <DiagonalMarquee />
         </section>
 
-        {/* Horizontal scroll gallery */}
         <div className="gallery-label">
           <span>Meet the Team</span>
           <div className="gallery-label-line" />
         </div>
         <section>
           <HorizontalGallery />
+        </section>
+
+        <section className='brand-logo'>
+          <div className="brand-grid">
+            {BRANDLOGOS.map(logo => (
+              <div key={logo.id} className="brand-item">
+                <img src={logo.src} alt={`Brand logo ${logo.id}`} className="brand-logo-img" />
+              </div>
+            ))}
+          </div>
         </section>
 
       </main>
