@@ -226,4 +226,49 @@ export const teamMembers = [
     role: "Team Member 10",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
   },
-]
+];
+
+
+export const GALLERY_MEDIA = [
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341499/test_shscel.jpg",
+    label: "Training",
+    type: "image",
+  },
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341873/webdev_yvezav.avif",
+    label: "Wed Development",
+    type: "image",
+  },
+  {
+    src: "https://player.vimeo.com/video/1193529706?share=copy&fl=sv&fe=ci",
+    label: "Dynamic visuals",
+    type: "video",
+  },
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/motion_kpresd.avif",
+    label: "Motion Graphics",
+    type: "image",
+  },
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/socialmedia_wzkxwv.avif",
+    label: "Social Media Management",
+    type: "image",
+  },
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/photegraphy_mvqot8.avif",
+    label: "Photography",
+    type: "image",
+  },
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/graphic_zfx9vp.avif",
+    label: "Graphic Design",
+    type: "image",
+  },
+  {
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/videoEditing_xydwnq.avif",
+    label: "Video Editin",
+    type: "image",
+  },
+  
+];
