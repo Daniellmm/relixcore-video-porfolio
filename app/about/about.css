@@ -270,7 +270,7 @@ body {
 }
 
 .why-choose {
-  padding: 80px 48px 80px 0;
+  padding: 80px 48px 80px 0; /* remove left padding */
   overflow: hidden;
 }
 
@@ -284,7 +284,8 @@ body {
 
 .why-choose-media {
   position: relative;
-  width: 100%;
+  width: calc(100% + 48px); /* compensate for parent's right padding absence on left */
+  margin-left: -48px;       /* bleed to left edge */
   min-height: 320px;
   overflow: hidden;
   background: #111;
@@ -299,18 +300,18 @@ body {
   object-position: center left;
 }
 
-/* Darkens from the copy side (right) → fades out by the image center */
+/* Overlay: starts from right (copy side), fades out at ~50% of image */
 .why-choose-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
     to left,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.45) 18%,
-    rgba(0, 0, 0, 0.15) 38%,
-    rgba(0, 0, 0, 0.04) 48%,
-    transparent 102%
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.75) 20%,
+    rgba(0, 0, 0, 0.45) 38%,
+    rgba(0, 0, 0, 0.06) 50%,
+    transparent 55%
   );
 }
 
@@ -340,7 +341,7 @@ body {
 
 @media (min-width: 1024px) {
   .why-choose {
-    padding: 100px 64px 100px 0;
+    padding: 100px 64px 100px 0; /* still no left padding */
   }
 
   .why-choose-layout {
@@ -349,15 +350,13 @@ body {
     gap: 56px;
     max-width: none;
     margin: 0;
-    padding-left: 0;
     align-items: center;
   }
 
   .why-choose-media {
-    min-height: clamp(420px, 52vh, 620px);
-    width: calc(100% + 10vw);
-    max-width: none;
+    width: calc(100% + 6vw); /* bleed further left on desktop */
     margin-left: -6vw;
+    min-height: clamp(420px, 52vh, 620px);
     border-radius: 0;
   }
 
