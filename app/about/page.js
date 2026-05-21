@@ -65,13 +65,51 @@ const AboutPage = () => {
           <HorizontalGallery />
         </section>
 
-        <section className='brand-logo'>
-          <div className="brand-grid">
-            {BRANDLOGOS.map(logo => (
-              <div key={logo.id} className="brand-item">
-                <img src={logo.src} alt={`Brand logo ${logo.id}`} className="brand-logo-img" />
-              </div>
-            ))}
+        <section className="brand-logo">
+          <div className="brand-logo-layout">
+            <div className="brand-copy">
+              <h1 className="brand-copy-title">
+                Trusted by brands that demand excellence
+              </h1>
+              <p className="brand-copy-text">
+                From emerging creators to established agencies, partners rely on us for
+                consistent quality, clear communication, and deliverables that elevate
+                their vision on every project.
+              </p>
+            </div>
+            <div className="brand-grid">
+              {BRANDLOGOS.map((logo) => (
+                <div key={logo.id} className="brand-item">
+                  <img
+                    src={logo.src}
+                    alt={`Brand logo ${logo.id}`}
+                    className="brand-logo-img"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="why-choose">
+          <div className="why-choose-layout">
+            <div className="why-choose-media">
+              <img
+                src="https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341499/test_shscel.jpg"
+                alt="Relixcore team at work"
+                className="why-choose-img"
+              />
+              <div className="why-choose-overlay" aria-hidden="true" />
+            </div>
+            <div className="why-choose-copy">
+              <h1 className="why-choose-title">Why clients choose us</h1>
+              <p className="why-choose-text">
+                We combine cinematic craft with reliable delivery — tight timelines, clear
+                feedback loops, and post-production that makes your footage look intentional,
+                not just edited. Partners stay with us because the process is as polished
+                as the final cut.
+              </p>
+            </div>
           </div>
         </section>
 

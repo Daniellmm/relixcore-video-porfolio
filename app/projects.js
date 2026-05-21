@@ -243,7 +243,8 @@ export const teamMembers = [
 
 export const GALLERY_MEDIA = [
   {
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341499/test_shscel.jpg",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779360886/WhatsApp_Image_2026-05-21_at_11.37.49_k48px3.jpg",
+    // src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341499/test_shscel.jpg",
     label: "Training",
     type: "image",
   },
