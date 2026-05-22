@@ -161,7 +161,6 @@ export const projects = [
 
 ];
 
-
 export const teamMembers = [
   {
     id: 1,
@@ -240,18 +239,64 @@ export const teamMembers = [
   },
 ];
 
+export const services = [
+  {
+    num: "01",
+    title: "Video Editing",
+    desc: "Story-driven cuts that hold attention from first frame to last. We shape your raw clips into compelling narratives your audience can't look away from.",
+    tags: ["Premiere Pro", "DaVinci Resolve", "CapCut"],
+  },
+  {
+    num: "02",
+    title: "Web Development",
+    desc: "We craft stunning, lightning-fast websites that convert. From custom designs to seamless functionality, we build online experiences that leave a lasting impression.",
+    tags: ["ReactJS", "Webflow", "NextJS", "Framer"],
+  },
+  {
+    num: "03",
+    title: "Graphic Design",
+    desc: "Elevate your brand with stunning visuals. From captivating social media graphics to professional print designs, we bring your ideas to life with creativity and precision.",
+    tags: ["Photoshop", "Canva", "Figma"],
+  },
+  {
+    num: "04",
+    title: "Photography",
+    desc: "Freeze moments in time with stunning photography that tells a story. From portraits to product shots, we capture the essence of your subject with creativity and precision.",
+    tags: ["Canon", "Nikon", "Sony"],
+  },
+  {
+    num: "05",
+    title: "Social Media Management",
+    desc: "Grow your online presence with strategic social media management. We handle everything from content creation and scheduling to engagement and analytics, ensuring your brand stays connected with your audience and achieves measurable results.",
+    tags: ["Content Creation", "Scheduling", "Engagement", "Analytics"],
+  },
+  {
+    num: "06",
+    title: "Training",
+    desc: "Learn the art of visual storytelling with personalized video editing training. From beginner fundamentals to advanced cinematic techniques, we tailor sessions to your goals and pace.",
+    tags: ["Video Editing", "Color Grading", "Motion Graphics"],
+  },
+  {
+    num: "07",
+    title: "MOTION GRAPHICS",
+    desc: "Engage your audience with professional videos and animations, from explainer videos to motion graphics.",
+    tags: ["Explainer Videos", "Motion Graphics", "Animation"],
+  },
+];
 
 export const GALLERY_MEDIA = [
   {
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779360886/WhatsApp_Image_2026-05-21_at_11.37.49_k48px3.jpg",
     // src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341499/test_shscel.jpg",
     label: "Training",
+    description: "We offer training on video editing, graphic design, web development, social media management, and more.",
     type: "image",
   },
   {
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341873/webdev_yvezav.avif",
     label: "Wed Development",
     type: "image",
+    description: "We craft stunning, lightning-fast websites that convert. From custom designs to seamless functionality, we build online experiences that leave a lasting impression.",
   },
   {
     src: "https://player.vimeo.com/video/1193529706?share=copy&fl=sv&fe=ci",
@@ -262,26 +307,31 @@ export const GALLERY_MEDIA = [
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/motion_kpresd.avif",
     label: "Motion Graphics",
     type: "image",
+    description: "Engage your audience with professional videos and animations, from explainer videos to motion graphics.",
   },
   {
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/socialmedia_wzkxwv.avif",
     label: "Social Media Management",
     type: "image",
+    description: "Grow your online presence with strategic social media management. We handle everything from content creation and scheduling to engagement and analytics, ensuring your brand stays connected with your audience and achieves measurable results.",
   },
   {
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/photegraphy_mvqot8.avif",
     label: "Photography",
     type: "image",
+    description: "Freeze moments in time with stunning photography that tells a story. From portraits to product shots, we capture the essence of your subject with creativity and precision.",
   },
   {
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/graphic_zfx9vp.avif",
     label: "Graphic Design",
     type: "image",
+    description: "Elevate your brand with stunning visuals. From captivating social media graphics to professional print designs, we bring your ideas to life with creativity and precision.",
   },
   {
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779341872/videoEditing_xydwnq.avif",
-    label: "Video Editin",
+    label: "Video Editing",
     type: "image",
+    description: "Story-driven cuts that hold attention from first frame to last. We shape your raw clips into compelling narratives your audience can't look away from.",
   },
 
 ];
@@ -295,3 +345,4 @@ export const BRANDLOGOS = [
   { id: 6, src: "/images/img4.jpg" },
   { id: 7, src: "/images/img7.jpg" },
 ];
+

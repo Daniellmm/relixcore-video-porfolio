@@ -6,6 +6,10 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "vumbnail.com",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com" 
       }
     ],
   },

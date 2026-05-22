@@ -3,49 +3,12 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { services } from "../projects";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const services = [
-  {
-    num: "01",
-    title: "Video Editing",
-    desc: "Story-driven cuts that hold attention from first frame to last. We shape your raw clips into compelling narratives your audience can't look away from.",
-    tags: ["Premiere Pro", "DaVinci Resolve", "CapCut"],
-  },
-  {
-    num: "02",
-    title: "Web Development",
-    desc: "We craft stunning, lightning-fast websites that convert. From custom designs to seamless functionality, we build online experiences that leave a lasting impression.",
-    tags: ["ReactJS", "Webflow", "NextJS", "Framer"],
-  },
-  {
-    num: "03",
-    title: "Graphic Design",
-    desc: "Elevate your brand with stunning visuals. From captivating social media graphics to professional print designs, we bring your ideas to life with creativity and precision.",
-    tags: ["Photoshop", "Canva", "Figma"],
-  },
-  {
-    num: "04",
-    title: "Photography",
-    desc: "Freeze moments in time with stunning photography that tells a story. From portraits to product shots, we capture the essence of your subject with creativity and precision.",
-    tags: ["Canon", "Nikon", "Sony"],
-  },
-  {
-    num: "05",
-    title: "Social Media Management",
-    desc: "Grow your online presence with strategic social media management. We handle everything from content creation and scheduling to engagement and analytics, ensuring your brand stays connected with your audience and achieves measurable results.",
-    tags: ["Content Creation", "Scheduling", "Engagement", "Analytics"],
-  },
-  {
-    num: "06",
-    title: "Training",
-    desc: "Learn the art of visual storytelling with personalized video editing training. From beginner fundamentals to advanced cinematic techniques, we tailor sessions to your goals and pace.",
-    tags: ["Video Editing", "Color Grading", "Motion Graphics"],
-  },
-];
 
 export default function Services() {
   const sectionRef = useRef(null);

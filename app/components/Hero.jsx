@@ -290,6 +290,7 @@ export default function Hero() {
                   width: "28px",
                   height: "28px",
                   background: "#080808",
+                  color: "#f0f0f0",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
