@@ -346,3 +346,42 @@ export const BRANDLOGOS = [
   { id: 7, src: "/images/img7.jpg" },
 ];
 
+export const testimonials = [
+  {
+    quote:
+      "Working with Relixcore was a fantastic experience! Their PROFESSIONALISM and CREATIVITY in video editing, combined with their keen ATTENTION TO DETAILS, truly stood out. Plus, their proactive communication and willingness to go above and beyond made the whole process seamless and enjoyable.",
+    name: "King Edwards",
+    role: "",
+    company: "HighTicker Offer Financing.",
+    initials: "KE",
+    accent: "#c9a84c",
+  },
+  {
+    quote:
+      "Working with RelixCore is like having an in-house post team. Turnaround is insane, communication is excellent, and the quality keeps getting better with every project.",
+    name: "Jean Titus",
+    role: "",
+    company: "Titis unlimited LLC",
+    initials: "JT",
+    accent: "#4d79ff",
+  },
+  {
+    quote:
+      "We outsource all our client video projects to RelixCore. As an agency, reliability is everything they've never missed a deadline in 18 months.",
+    name: "Steve Raze",
+    role: "",
+    company: "AGA Records",
+    initials: "SR",
+    accent: "#cc44ff",
+  },
+  {
+    quote:
+      "RelixCore handled both my video edits and my website and they nailed both. The content looks sharper, my site finally feels on-brand, and my engagement jumped after the first projects went live. One team for editing and web was exactly what I needed.",
+    name: "Alexis Holifield",
+    role: "",
+    company: "The millennial millionaire ",
+    initials: "A",
+    accent: "#33ccff",
+  },
+];
+

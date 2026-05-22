@@ -45,7 +45,7 @@ export default function ServicePage() {
                     `Professional ${item.label.toLowerCase()} tailored to your brand and goals.`}
                 </p>
 
-                <Link href="#contact" className="service-cta">
+                <Link href="/#contact" className="service-cta">
                   Book Us Now
                   <span className="service-cta-arrow">→</span>
                 </Link>

@@ -4,16 +4,16 @@ import Image from "next/image";
 
 const links = {
   company: [
-    { label: "Work", href: "#work" },
-    { label: "Services", href: "#services" },
-    { label: "Process", href: "#process" },
+    { label: "Home", href: "/" },
+    { label: "Portfolio", href: "/portfolio" },
     { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
   ],
   social: [
-    { label: "Instagram", href: "#" },
-    { label: "Vimeo", href: "#" },
-    { label: "YouTube", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/core_viewer?igsh=MTJkYmtvc3JoY2Z2MA%3D%3D&utm_source=qr" },
+    { label: "TikTok", href: "https://www.tiktok.com/@relix.core?_r=1&_t=ZS-96WH2iB1lXo" },
+    // { label: "YouTube", href: "#" },
+    // { label: "LinkedIn", href: "#" },
   ],
 };
 

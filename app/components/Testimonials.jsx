@@ -1,45 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const testimonials = [
-  {
-    quote:
-      "RelixCore transformed our documentary footage into something we're genuinely proud of. The color grade alone made it feel like a completely different film. Couldn't recommend more.",
-    name: "James Okafor",
-    role: "Independent Filmmaker",
-    company: "WildLens Co.",
-    initials: "JO",
-    accent: "#c9a84c",
-  },
-  {
-    quote:
-      "Working with RelixCore is like having an in-house post team. Turnaround is insane, communication is excellent, and the quality keeps getting better with every project.",
-    name: "Sara Chen",
-    role: "Creative Director",
-    company: "Orbit Records",
-    initials: "SC",
-    accent: "#4d79ff",
-  },
-  {
-    quote:
-      "We outsource all our client video projects to RelixCore. As an agency, reliability is everything — they've never missed a deadline in 18 months.",
-    name: "Marcus Vella",
-    role: "Head of Production",
-    company: "Urban Collective",
-    initials: "MV",
-    accent: "#cc44ff",
-  },
-  {
-    quote:
-      "The motion graphics they added to my travel content elevated everything. My engagement doubled after the first video they edited for me. Worth every penny.",
-    name: "Aisha Morales",
-    role: "Content Creator",
-    company: "Horizon Media",
-    initials: "AM",
-    accent: "#33ccff",
-  },
-];
+import { testimonials } from "../projects";
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
