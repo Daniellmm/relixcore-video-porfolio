@@ -117,10 +117,10 @@ export default function CTA() {
                 margin: "0 auto 32px",
               }}
             >
-              We are currently taking projects through Fiverr to keep communication and
+              We are currently taking projects through Upwork to keep communication and
               delivery in one place.
             </p>
-            <div style={{ display: "flex", justifyContent: "center" }}>
+            {/* <div style={{ display: "flex", justifyContent: "center" }}>
               <Link
                 href="/portfolio"
                 style={{
@@ -148,7 +148,7 @@ export default function CTA() {
               >
                 VIEW PORTFOLIO →
               </Link>
-            </div>
+            </div> */}
           </>
         ) : (
           <>

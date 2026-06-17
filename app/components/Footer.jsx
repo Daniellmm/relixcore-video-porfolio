@@ -19,6 +19,43 @@ const links = {
 };
 
 export default function Footer() {
+  if (isFiverrSafeMode) {
+    return (
+      <footer
+        style={{
+          background: "black",
+          padding: "0 40px 40px",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1400px",
+            margin: "0 auto",
+            borderTop: "1px solid rgba(255,255,255,0.04)",
+            paddingTop: "32px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "16px",
+          }}
+        >
+          <p style={{ color: "#333", fontSize: "12px" }}>
+            © {new Date().getFullYear()} RelixCore Studio. All rights reserved.
+          </p>
+          <p
+            className="pl-6 text-[12px] text-[#333]"
+            style={{ transition: "color 0.2s ease" }}
+            onMouseEnter={(e) => (e.target.style.color = "#666")}
+            onMouseLeave={(e) => (e.target.style.color = "#333")}
+          >
+            {/* stock image were used for this website. */}
+          </p>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer
       style={{
@@ -113,38 +150,32 @@ export default function Footer() {
               marginBottom: "20px",
             }}
           >
-            {isFiverrSafeMode ? "Availability" : "Follow"}
+            Follow
           </p>
-          {isFiverrSafeMode ? (
-            <p style={{ color: "#555", fontSize: "14px", lineHeight: 1.8, maxWidth: "240px" }}>
-              Available for new projects through Fiverr.
-            </p>
-          ) : (
-            <div
-              style={{ display: "flex", flexDirection: "column", gap: "12px" }}
-            >
-              {links.social.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  style={{
-                    color: "#555",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                    transition: "color 0.2s ease",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "#f0f0f0")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}
-                >
-                  {l.label}
-                  <span style={{ fontSize: "10px", opacity: 0.4 }}>↗</span>
-                </a>
-              ))}
-            </div>
-          )}
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            {links.social.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                style={{
+                  color: "#555",
+                  textDecoration: "none",
+                  fontSize: "14px",
+                  transition: "color 0.2s ease",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#f0f0f0")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}
+              >
+                {l.label}
+                <span style={{ fontSize: "10px", opacity: 0.4 }}>↗</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -192,7 +223,6 @@ export default function Footer() {
           >
             Terms of Service
           </a>
-
 
           <p className="pl-6 text-[12px] text-[#333]" style={{
             transition: "color 0.2s ease",

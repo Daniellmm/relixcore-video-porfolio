@@ -68,47 +68,50 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <div style={{ display: "flex", alignItems: "center", gap: "40px" }} className="hidden-mobile">
-          {navLinks.map((link) => (
+          {!isFiverrSafeMode &&
+            navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                style={{
+                  color: "#888",
+                  textDecoration: "none",
+                  fontSize: "13px",
+                  letterSpacing: "0.08em",
+                  fontWeight: 500,
+                  textTransform: "uppercase",
+                  transition: "color 0.2s ease",
+                }}
+                onMouseEnter={(e) => (e.target.style.color = "#f0f0f0")}
+                onMouseLeave={(e) => (e.target.style.color = "#888")}
+              >
+                {link.label}
+              </Link>
+            ))}
+          {!isFiverrSafeMode && (
             <Link
-              key={link.label}
-              href={link.href}
+              href="#contact"
               style={{
-                color: "#888",
-                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                background: "#f0f0f0",
+                color: "#080808",
+                padding: "10px 22px",
+                borderRadius: "100px",
                 fontSize: "13px",
-                letterSpacing: "0.08em",
-                fontWeight: 500,
-                textTransform: "uppercase",
-                transition: "color 0.2s ease",
+                fontWeight: 600,
+                letterSpacing: "0.05em",
+                textDecoration: "none",
+                transition: "background 0.2s ease, transform 0.2s ease",
               }}
-              onMouseEnter={(e) => (e.target.style.color = "#f0f0f0")}
-              onMouseLeave={(e) => (e.target.style.color = "#888")}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "#ff0000"; e.currentTarget.style.color = "#fff"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = "#f0f0f0"; e.currentTarget.style.color = "#080808"; }}
             >
-              {link.label}
+              LET'S TALK
+              <span style={{ fontSize: "16px" }}>→</span>
             </Link>
-          ))}
-          <Link
-            href={isFiverrSafeMode ? "/portfolio" : "#contact"}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-              background: "#f0f0f0",
-              color: "#080808",
-              padding: "10px 22px",
-              borderRadius: "100px",
-              fontSize: "13px",
-              fontWeight: 600,
-              letterSpacing: "0.05em",
-              textDecoration: "none",
-              transition: "background 0.2s ease, transform 0.2s ease",
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "#ff0000"; e.currentTarget.style.color = "#fff"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.background = "#f0f0f0"; e.currentTarget.style.color = "#080808"; }}
-          >
-            {isFiverrSafeMode ? "VIEW WORK" : "LET'S TALK"}
-            <span style={{ fontSize: "16px" }}>→</span>
-          </Link>
+          )}
         </div>
 
         {/* Hamburger */}
@@ -123,6 +126,7 @@ export default function Navbar() {
             display: "none",
           }}
           aria-label="Toggle menu"
+          hidden={isFiverrSafeMode}
         >
           <div style={{ width: "22px", height: "2px", background: "#f0f0f0", marginBottom: "5px", transition: "transform 0.3s", transform: menuOpen ? "rotate(45deg) translate(5px, 5px)" : "none" }} />
           <div style={{ width: "22px", height: "2px", background: "#f0f0f0", transition: "opacity 0.3s", opacity: menuOpen ? 0 : 1 }} />
@@ -131,7 +135,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {menuOpen && (
+      {menuOpen && !isFiverrSafeMode && (
         <div style={{
           background: "rgba(8,8,8,0.98)",
           borderTop: "1px solid rgba(255,255,255,0.06)",
@@ -151,11 +155,11 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href={isFiverrSafeMode ? "/portfolio" : "#contact"}
+            href="#contact"
             onClick={() => setMenuOpen(false)}
             style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#ff0000", color: "#fff", padding: "12px 28px", borderRadius: "100px", fontSize: "14px", fontWeight: 600, textDecoration: "none", width: "fit-content", marginTop: "8px" }}
           >
-            {isFiverrSafeMode ? "VIEW WORK →" : "LET'S TALK →"}
+            LET'S TALK →
           </Link>
         </div>
       )}

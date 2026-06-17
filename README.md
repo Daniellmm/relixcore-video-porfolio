@@ -39,6 +39,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Fiverr Safe Mode
 
 Set `NEXT_PUBLIC_FIVERR_SAFE_MODE=true` to hide direct contact details and social/contact routing in the UI.
+In this mode, only `/portfolio` and `/portfolio/[id]` stay accessible; all other routes (including `/`) redirect to `/portfolio`.
 
 Examples:
 
