@@ -2,6 +2,7 @@ import "./globals.css";
 import LenisProvider from "./components/LenisProvider";   // ← NEW import
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
   title: "RelixCore - Premium brand for Creators & Agencies",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <LenisProvider>{children}</LenisProvider>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
