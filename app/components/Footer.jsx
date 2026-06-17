@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isFiverrSafeMode } from "../lib/siteMode";
 
 const links = {
   company: [
@@ -112,32 +113,38 @@ export default function Footer() {
               marginBottom: "20px",
             }}
           >
-            Follow
+            {isFiverrSafeMode ? "Availability" : "Follow"}
           </p>
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
-          >
-            {links.social.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                style={{
-                  color: "#555",
-                  textDecoration: "none",
-                  fontSize: "14px",
-                  transition: "color 0.2s ease",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#f0f0f0")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}
-              >
-                {l.label}
-                <span style={{ fontSize: "10px", opacity: 0.4 }}>↗</span>
-              </a>
-            ))}
-          </div>
+          {isFiverrSafeMode ? (
+            <p style={{ color: "#555", fontSize: "14px", lineHeight: 1.8, maxWidth: "240px" }}>
+              Available for new projects through Fiverr.
+            </p>
+          ) : (
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+            >
+              {links.social.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  style={{
+                    color: "#555",
+                    textDecoration: "none",
+                    fontSize: "14px",
+                    transition: "color 0.2s ease",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#f0f0f0")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}
+                >
+                  {l.label}
+                  <span style={{ fontSize: "10px", opacity: 0.4 }}>↗</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

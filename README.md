@@ -35,3 +35,13 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # relixcore-video-porfolio
+
+## Fiverr Safe Mode
+
+Set `NEXT_PUBLIC_FIVERR_SAFE_MODE=true` to hide direct contact details and social/contact routing in the UI.
+
+Examples:
+
+```bash
+NEXT_PUBLIC_FIVERR_SAFE_MODE=true npm run dev
+```

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GALLERY_MEDIA } from "../projects";
+import { isFiverrSafeMode } from "../lib/siteMode";
 import "./services.css";
 
 const imageServices = GALLERY_MEDIA.filter(
@@ -45,8 +46,8 @@ export default function ServicePage() {
                     `Professional ${item.label.toLowerCase()} tailored to your brand and goals.`}
                 </p>
 
-                <Link href="/#contact" className="service-cta">
-                  Book Us Now
+                <Link href={isFiverrSafeMode ? "/portfolio" : "/#contact"} className="service-cta">
+                  {isFiverrSafeMode ? "View Portfolio" : "Book Us Now"}
                   <span className="service-cta-arrow">→</span>
                 </Link>
               </div>

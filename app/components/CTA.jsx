@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
+import { isFiverrSafeMode } from "../lib/siteMode";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -104,75 +106,123 @@ export default function CTA() {
           </span>
         </h2>
 
-        <p
-          style={{
-            color: "#666",
-            fontSize: "16px",
-            lineHeight: 1.7,
-            maxWidth: "500px",
-            margin: "0 auto 48px",
-          }}
-        >
-          Send us your project details and goals. We’ll get back to you within 24 hours with a tailored quote, strategy, and timeline.
-        </p>
+        {isFiverrSafeMode ? (
+          <>
+            <p
+              style={{
+                color: "#666",
+                fontSize: "16px",
+                lineHeight: 1.7,
+                maxWidth: "560px",
+                margin: "0 auto 32px",
+              }}
+            >
+              We are currently taking projects through Fiverr to keep communication and
+              delivery in one place.
+            </p>
+            <div style={{ display: "flex", justifyContent: "center" }}>
+              <Link
+                href="/portfolio"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  background: "#ff0000",
+                  color: "#fff",
+                  padding: "16px 36px",
+                  borderRadius: "100px",
+                  fontSize: "14px",
+                  fontWeight: 700,
+                  letterSpacing: "0.06em",
+                  textDecoration: "none",
+                  transition: "all 0.25s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "#e04400";
+                  e.currentTarget.style.transform = "scale(1.04)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "#ff0000";
+                  e.currentTarget.style.transform = "scale(1)";
+                }}
+              >
+                VIEW PORTFOLIO →
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <p
+              style={{
+                color: "#666",
+                fontSize: "16px",
+                lineHeight: 1.7,
+                maxWidth: "500px",
+                margin: "0 auto 48px",
+              }}
+            >
+              Send us your project details and goals. We’ll get back to you within 24 hours with a tailored quote, strategy, and timeline.
+            </p>
 
-        <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
-          <a
-            href="mailto:relixcore@gmail.com"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "10px",
-              background: "#ff0000",
-              color: "#fff",
-              padding: "16px 36px",
-              borderRadius: "100px",
-              fontSize: "14px",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textDecoration: "none",
-              transition: "all 0.25s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "#e04400";
-              e.currentTarget.style.transform = "scale(1.04)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "#ff0000";
-              e.currentTarget.style.transform = "scale(1)";
-            }}
-          >
-            GET A FREE QUOTE →
-          </a>
-          <a
-            href="mailto:relixcore@gmail.com"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "10px",
-              background: "transparent",
-              color: "#f0f0f0",
-              padding: "16px 36px",
-              borderRadius: "100px",
-              fontSize: "14px",
-              fontWeight: 500,
-              letterSpacing: "0.04em",
-              textDecoration: "none",
-              border: "1px solid rgba(255,255,255,0.12)",
-              transition: "all 0.25s ease",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)";
-              e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
-              e.currentTarget.style.background = "transparent";
-            }}
-          >
-            relixcore@gmail.com
-          </a>
-        </div>
+            <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
+              <a
+                href="mailto:relixcore@gmail.com"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  background: "#ff0000",
+                  color: "#fff",
+                  padding: "16px 36px",
+                  borderRadius: "100px",
+                  fontSize: "14px",
+                  fontWeight: 700,
+                  letterSpacing: "0.06em",
+                  textDecoration: "none",
+                  transition: "all 0.25s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "#e04400";
+                  e.currentTarget.style.transform = "scale(1.04)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "#ff0000";
+                  e.currentTarget.style.transform = "scale(1)";
+                }}
+              >
+                GET A FREE QUOTE →
+              </a>
+              <a
+                href="mailto:relixcore@gmail.com"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  background: "transparent",
+                  color: "#f0f0f0",
+                  padding: "16px 36px",
+                  borderRadius: "100px",
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  letterSpacing: "0.04em",
+                  textDecoration: "none",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  transition: "all 0.25s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)";
+                  e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
+                  e.currentTarget.style.background = "transparent";
+                }}
+              >
+                relixcore@gmail.com
+              </a>
+            </div>
+          </>
+        )}
       </div>
       <style>{`
         @media (max-width: 600px) {

@@ -7,6 +7,7 @@ import HorizontalGallery from '../components/HorizontalGallery';
 import { BRANDLOGOS } from '../projects';
 import './about.css';
 import CTA from '../components/CTA';
+import { isFiverrSafeMode } from '../lib/siteMode';
 
 const AboutPage = () => {
   const blurTextRef = useRef(null)
@@ -42,9 +43,13 @@ const AboutPage = () => {
               business, culture and technology, and redefining the possibilities of design where
               rational logic meets intuitive empathy.
             </p>
-            <a href="mailto:relixcore@gmail.com" className="about-email">
-              relixcore@gmail.com
-            </a>
+            {isFiverrSafeMode ? (
+              <p className="about-email">Available for new projects on Fiverr.</p>
+            ) : (
+              <a href="mailto:relixcore@gmail.com" className="about-email">
+                relixcore@gmail.com
+              </a>
+            )}
           </div>
         </section>
 

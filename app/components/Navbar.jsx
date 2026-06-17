@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { isFiverrSafeMode } from "../lib/siteMode";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -87,7 +88,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="#contact"
+            href={isFiverrSafeMode ? "/portfolio" : "#contact"}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -105,7 +106,7 @@ export default function Navbar() {
             onMouseEnter={(e) => { e.currentTarget.style.background = "#ff0000"; e.currentTarget.style.color = "#fff"; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = "#f0f0f0"; e.currentTarget.style.color = "#080808"; }}
           >
-            LET&#39;S TALK
+            {isFiverrSafeMode ? "VIEW WORK" : "LET'S TALK"}
             <span style={{ fontSize: "16px" }}>→</span>
           </Link>
         </div>
@@ -150,11 +151,11 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="#contact"
+            href={isFiverrSafeMode ? "/portfolio" : "#contact"}
             onClick={() => setMenuOpen(false)}
             style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#ff0000", color: "#fff", padding: "12px 28px", borderRadius: "100px", fontSize: "14px", fontWeight: 600, textDecoration: "none", width: "fit-content", marginTop: "8px" }}
           >
-            LET&#39;S TALK →
+            {isFiverrSafeMode ? "VIEW WORK →" : "LET'S TALK →"}
           </Link>
         </div>
       )}
