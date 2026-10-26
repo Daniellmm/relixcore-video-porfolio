@@ -22,7 +22,8 @@ export default function DiagonalMarquee() {
                     // transform: "rotate(-4deg)",
                     // top: "30%",
                     width: "200%",
-                    right: "-50%",
+                    right: 0,
+                    willChange: "transform",
                     animation: "marquee 50s linear infinite"
                 }}
             >
@@ -39,7 +40,8 @@ export default function DiagonalMarquee() {
                     // transform: "rotate(3deg)",
                     top: "50%",
                     width: "200%",
-                    left: "-50%",
+                    left: 0,
+                    willChange: "transform",
                     animation: "marquee-sec 50s linear infinite"
                 }}
                 

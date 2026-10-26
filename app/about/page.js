@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from 'react'
 import DiagonalMarquee from '../components/MaqueenAuto'
-import SmoothScrollProvider from '../components/SmoothScrollProvider'
 import HorizontalGallery from '../components/HorizontalGallery';
 import { BRANDLOGOS } from '../projects';
 import './about.css';
@@ -13,19 +12,24 @@ const AboutPage = () => {
   const blurTextRef = useRef(null)
 
   useEffect(() => {
+    let lastBlur = null
     const handleScroll = () => {
       if (!blurTextRef.current) return
       const scrollY = window.scrollY
-      const blurAmount = Math.max(8, 20 - scrollY * 0.05)
+      // Round so the (expensive) filter repaint only happens when the value visibly changes
+      const blurAmount = Math.round(Math.max(8, 20 - scrollY * 0.05))
+      if (blurAmount === lastBlur) return
+      lastBlur = blurAmount
       blurTextRef.current.style.filter = `blur(${blurAmount}px)`
     }
 
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
-    <SmoothScrollProvider>
+    <>
       <main className="about-page">
         
         <section className="about-top">
@@ -124,7 +128,7 @@ const AboutPage = () => {
         </section>
 
       </main>
-    </SmoothScrollProvider>
+    </>
   )
 }
 

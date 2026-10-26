@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import SmoothScrollProvider from "../components/SmoothScrollProvider";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { projects } from "../../lib/data";
@@ -59,7 +58,7 @@ export default function PortfolioPage() {
   }, [page, totalPages]);
 
   return (
-    <SmoothScrollProvider>
+    <>
       <Navbar />
 
       <main className="min-h-screen bg-[#ececec] pt-32 pb-24">
@@ -250,6 +249,6 @@ export default function PortfolioPage() {
       `}</style>
 
       <Footer />
-    </SmoothScrollProvider>
+    </>
   );
 }

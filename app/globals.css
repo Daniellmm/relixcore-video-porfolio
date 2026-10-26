@@ -122,22 +122,24 @@ html.lenis body {
 }
 
 
+/* Marquee tracks are 200% wide, so 50% of their own width = one container width.
+   Animate transform (not left/right) so the browser doesn't re-layout every frame. */
 @keyframes marquee {
   0% {
-    right: 0;
+    transform: translateX(0%);
   }
 
   100% {
-    right: -100%;
+    transform: translateX(50%);
   }
 }
 
 @keyframes marquee-sec {
   0% {
-    left: 0;
+    transform: translateX(0%);
   }
 
   100% {
-    left: -100%;
+    transform: translateX(-50%);
   }
 }

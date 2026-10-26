@@ -1,34 +1,33 @@
 "use client";
 
-import React, { useEffect } from "react";
-import Lenis from "@studio-freight/lenis";
+import { useEffect } from "react";
+import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+gsap.registerPlugin(ScrollTrigger);
+
+// The single smooth-scroll instance for the whole site. Pages must not create their own.
 export default function LenisProvider({ children }) {
-  const lenisRef = React.useRef(null);
-
   useEffect(() => {
     const lenis = new Lenis({
-      smooth: true,           
-      duration: 1.5,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
     });
-    lenisRef.current = lenis;
 
-    const raf = (time) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    };
-    requestAnimationFrame(raf);
+    // Drive Lenis from GSAP's ticker so ScrollTrigger pins/scrubs update on the same frame
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     // Helper to scroll to hash target using Lenis
     const scrollToHash = () => {
       const { hash } = window.location;
       if (hash) {
         const el = document.querySelector(hash);
-        if (el) {
-          // lenis.scrollTo accepts pixel value or element
-          lenis.scrollTo(el, { offset: 0, immediate: false, duration: 0.6 });
-        }
+        if (el) lenis.scrollTo(el, { offset: 0, duration: 0.6 });
       }
     };
 
@@ -38,11 +37,12 @@ export default function LenisProvider({ children }) {
     // Listen for hash changes (e.g., clicking a hash link)
     window.addEventListener("hashchange", scrollToHash);
 
-    // Clean‑up listeners on unmount
     return () => {
       window.removeEventListener("hashchange", scrollToHash);
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
+
   return <>{children}</>;
 }

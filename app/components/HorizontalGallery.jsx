@@ -76,7 +76,6 @@ const HorizontalGallery = () => {
 
         .card {
           background: rgba(255, 255, 255, 0.05);
-          backdrop-filter: blur(8px);
           border-radius: 12px;
           overflow: hidden;
           transition: transform 0.3s, box-shadow 0.3s;

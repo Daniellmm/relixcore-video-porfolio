@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import SmoothScrollProvider from "../../components/SmoothScrollProvider";
 import ProjectDetailContent from "../../components/ProjectDetailContent";
 import { projects } from "../../projects";
 
@@ -19,10 +18,10 @@ export default async function ProjectPage({ params }) {
   }
 
   return (
-    <SmoothScrollProvider>
+    <>
     
       <ProjectDetailContent project={project} />
 
-    </SmoothScrollProvider>
+    </>
   );
 } 

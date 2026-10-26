@@ -1,4 +1,3 @@
-import SmoothScrollProvider from "./components/SmoothScrollProvider";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Showreel from "./components/Showreel";
@@ -10,7 +9,7 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <SmoothScrollProvider>
+    <>
       <main>
         <Hero />
         <Showreel />
@@ -19,6 +18,6 @@ export default function Home() {
         <Testimonials />
         <CTA />
       </main>
-    </SmoothScrollProvider>
+    </>
   );
 }

@@ -65,9 +65,20 @@ export default function Showreel() {
   }, []);
 
   useEffect(() => {
-    const handleResize = () => createTween();
+    // Only rebuild on real width changes; mobile address bars fire height-only resizes while scrolling
+    let lastWidth = window.innerWidth;
+    let timer;
+    const handleResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(timer);
+      timer = setTimeout(createTween, 200);
+    };
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   return (

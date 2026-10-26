@@ -108,7 +108,6 @@ body {
   filter: blur(10px);
   user-select: none;
   will-change: filter;
-  transition: filter 0.1s linear;
   padding: 0 32px;
 }
 
