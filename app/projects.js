@@ -165,78 +165,78 @@ export const teamMembers = [
   {
     id: 1,
     name: "Peter",
-    role: "CEO",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    role: "Video Editor || Motion Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338938/boss_xuzfwp.jpg",
   },
   {
     id: 2,
     name: "Alexander",
-    role: "COO",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    role: "Video Editor || Motion Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338941/Alex_l9jq5y.jpg",
   },
   {
     id: 3,
     name: "Kolade",
-    role: "CTO",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    role: "Video Editor || Motion Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779339137/IMG_2641_njt6vl.jpg",
 
   },
   {
     id: 4,
-    name: "Rasheed",
-    role: "Graphic Designer",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Rashfordd_hrgmsl.jpg",
-
+    name: "Taiwo",
+    role: "Video Editor || Motion Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
   },
   {
     id: 5,
+    name: "Pelumi",
+    role: "Video Editor || Motion Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Pelumi_uj2yzl.jpg",
+  },
+  {
+    id: 6,
+    name: "Quadiri",
+    role: "Video Editor || Motion Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
+  },
+  {
+    id: 7,
+    name: "Samad",
+    role: "Graphic Designer || 3D Artist",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
+  },
+  {
+    id: 8,
     name: "Mishe",
-    role: "UI&UX Designer",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    role: "Product Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
     src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779339155/IMG_2754_rkhqhg.jpg",
 
   },
   {
-    id: 6,
-    name: "Pelumi",
-    role: "3D Artist",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Pelumi_uj2yzl.jpg",
-  },
-  {
-    id: 7,
-    name: "Daniel",
-    role: "Fullstack Developer",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/daniel_2_ecrn5x.jpg",
-  },
-  {
-    id: 8,
-    name: "Taiwo",
-    role: "Video Editor",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/three_pafvdh.png",
-  },
-
-  {
     id: 9,
-    name: "Quadiri",
-    role: "Video Editor",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297529/seven_jxdngb.png",
-  },
+    name: "Rasheed",
+    role: "Graphic Designer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/Rashfordd_hrgmsl.jpg",
 
+  },
   {
     id: 10,
-    name: "Samad",
-    role: "3D Artist",
-    desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
-    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779297526/six_ekcntd.png",
+    name: "Daniel",
+    role: "Fullstack Developer",
+    // desc: "The logos appear in a responsive grid that automatically adapts to screen size.",
+    src: "https://res.cloudinary.com/dm1gws7xk/image/upload/v1779338940/daniel_2_ecrn5x.jpg",
   },
+
+
 ];
 
 export const services = [

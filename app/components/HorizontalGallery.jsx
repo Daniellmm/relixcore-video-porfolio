@@ -134,7 +134,7 @@ const HorizontalGallery = () => {
                 <div className="card-info">
                   <h3>{teamMember.name}</h3>
                   <p className="role text-[#999]">{teamMember.role}</p>
-                  <p className="desc text-[#777]">{teamMember.desc}</p>
+                  {/* <p className="desc text-[#777]">{teamMember.desc}</p> */}
                 </div>
               </div>
             </div>
