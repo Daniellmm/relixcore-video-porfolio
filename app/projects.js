@@ -385,3 +385,12 @@ export const testimonials = [
   },
 ];
 
+
+// Shown beside the rotating quotes in the Testimonials section.
+// Set aspect to "9 / 16" if the video is vertical.
+export const videoTestimonial = {
+  vimeoId: "1238879770",
+  name: "",
+  company: "",
+  aspect: "9 / 16",
+};

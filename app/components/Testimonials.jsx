@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { testimonials } from "../projects";
+import { testimonials, videoTestimonial } from "../projects";
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
@@ -15,6 +15,8 @@ export default function Testimonials() {
   }, []);
 
   const t = testimonials[active];
+  const v = videoTestimonial;
+  const isPortrait = v.aspect === "9 / 16";
 
   return (
     <section
@@ -44,6 +46,38 @@ export default function Testimonials() {
         <br />
         <span style={{ color: "#222" }}>SAY ABOUT US</span>
       </h2>
+
+      <div className="testimonials-grid">
+      {/* Video testimonial */}
+      <div style={{ width: "100%", maxWidth: isPortrait ? "340px" : "none", justifySelf: "center" }}>
+        <div
+          style={{
+            position: "relative",
+            aspectRatio: v.aspect,
+            background: "#0d0d0d",
+            border: "1px solid rgba(255,255,255,0.08)",
+            borderRadius: "20px",
+            overflow: "hidden",
+            boxShadow: "0 30px 80px -20px rgba(255,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.02)",
+          }}
+        >
+          <iframe
+            src={`https://player.vimeo.com/video/${v.vimeoId}?title=0&byline=0&portrait=0&dnt=1&color=ff0000`}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: "none" }}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+            title={v.name ? `Video testimonial from ${v.name}` : "Client video testimonial"}
+          />
+        </div>
+        {(v.name || v.company) && (
+          <p style={{ color: "#555", fontSize: "12px", marginTop: "16px" }}>
+            <span style={{ color: "#f0f0f0", fontWeight: 600, fontSize: "15px" }}>{v.name}</span>
+            {v.name && v.company && " — "}
+            {v.company}
+          </p>
+        )}
+      </div>
 
       <div style={{ maxWidth: "900px" }}>
         {/* Active testimonial */}
@@ -118,8 +152,21 @@ export default function Testimonials() {
           ))}
         </div>
       </div>
+      </div>
 
       <style>{`
+        .testimonials-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+          gap: 72px;
+          align-items: center;
+        }
+        @media (max-width: 900px) {
+          .testimonials-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 56px;
+          }
+        }
         @keyframes fadeSlide {
           from { opacity: 0; transform: translateY(16px); }
           to { opacity: 1; transform: translateY(0); }
