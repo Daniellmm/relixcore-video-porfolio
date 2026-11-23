@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { testimonials, videoTestimonial } from "../projects";
+import { testimonials, videoTestimonials } from "../projects";
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
@@ -14,9 +14,12 @@ export default function Testimonials() {
     return () => clearInterval(intervalRef.current);
   }, []);
 
+  const [activeVideo, setActiveVideo] = useState(0);
+
   const t = testimonials[active];
-  const v = videoTestimonial;
-  const isPortrait = v.aspect === "9 / 16";
+  const v = videoTestimonials[activeVideo];
+  const stepVideo = (dir) =>
+    setActiveVideo((prev) => (prev + dir + videoTestimonials.length) % videoTestimonials.length);
 
   return (
     <section
@@ -48,10 +51,12 @@ export default function Testimonials() {
       </h2>
 
       <div className="testimonials-grid">
-      {/* Video testimonial */}
-      <div style={{ width: "100%", maxWidth: isPortrait ? "340px" : "none", justifySelf: "center" }}>
+      {/* Video testimonial (one at a time) */}
+      <div style={{ width: "100%", maxWidth: "340px", justifySelf: "center" }}>
         <div
+          key={v.vimeoId}
           style={{
+            animation: "fadeSlide 0.5s ease forwards",
             position: "relative",
             aspectRatio: v.aspect,
             background: "#0d0d0d",
@@ -76,6 +81,31 @@ export default function Testimonials() {
             {v.name && v.company && " — "}
             {v.company}
           </p>
+        )}
+
+        {videoTestimonials.length > 1 && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "24px" }}>
+            <span style={{ color: "#555", fontSize: "12px", fontWeight: 600, letterSpacing: "0.2em" }}>
+              <span style={{ color: "#f0f0f0" }}>{String(activeVideo + 1).padStart(2, "0")}</span>
+              {" / "}
+              {String(videoTestimonials.length).padStart(2, "0")}
+            </span>
+            <div style={{ display: "flex", gap: "8px" }}>
+              {[
+                { dir: -1, label: "Previous video", icon: "←" },
+                { dir: 1, label: "Next video", icon: "→" },
+              ].map(({ dir, label, icon }) => (
+                <button
+                  key={dir}
+                  onClick={() => stepVideo(dir)}
+                  aria-label={label}
+                  className="video-nav-btn"
+                >
+                  {icon}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
 
@@ -157,9 +187,24 @@ export default function Testimonials() {
       <style>{`
         .testimonials-grid {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-          gap: 72px;
+          grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+          gap: 96px;
           align-items: center;
+        }
+        .video-nav-btn {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: transparent;
+          border: 1px solid rgba(255,255,255,0.15);
+          color: #f0f0f0;
+          font-size: 16px;
+          cursor: pointer;
+          transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .video-nav-btn:hover {
+          border-color: #ff0000;
+          background: rgba(255,0,0,0.1);
         }
         @media (max-width: 900px) {
           .testimonials-grid {
